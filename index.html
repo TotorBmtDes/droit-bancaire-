@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droit bancaire — Révisions & cas pratiques</title>
+<meta name="description" content="Fiche de révision de droit bancaire, points à connaître, méthode et cas pratiques corrigés.">
+<style>
+:root{
+  --ink:#1b2333; --ink-soft:#4a5568; --muted:#7a8496;
+  --paper:#f7f5f0; --card:#ffffff; --line:#e4e0d6;
+  --navy:#1f3a5f; --navy-2:#2c5282; --gold:#b8862f; --gold-soft:#f6ecd8;
+  --ok:#2f7d4f; --ok-soft:#e5f4e9; --mid:#b7791f; --mid-soft:#fdf3e1; --ko:#b83b3b; --ko-soft:#fbeaea;
+  --radius:12px; --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 16px rgba(20,30,50,.06);
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+a{color:var(--navy-2)}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-inner{max-width:1100px;margin:0 auto;padding:12px 20px 0;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-family:var(--serif);font-weight:normal;font-size:1.35rem;margin:0;letter-spacing:.2px}
+.brand .tag{font-size:.8rem;color:#c9d6ea}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{color:#d7e1f0;text-decoration:none;padding:9px 14px;border-radius:8px 8px 0 0;white-space:nowrap;font-size:.92rem}
+nav.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.tabs a.active{background:var(--paper);color:var(--navy);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+h2{font-family:var(--serif);font-weight:normal;font-size:1.8rem;margin:0 0 6px;color:var(--navy)}
+h3{font-family:var(--serif);font-weight:normal;font-size:1.3rem;margin:26px 0 8px;color:var(--navy)}
+h4{margin:18px 0 6px;font-size:1rem}
+.lead{color:var(--ink-soft);margin:0 0 22px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:99px;background:#eef2f8;color:var(--navy-2);font-weight:600;letter-spacing:.2px}
+.pill.gold{background:var(--gold-soft);color:#8a6220}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.mid{background:var(--mid-soft);color:var(--mid)}
+.pill.ko{background:var(--ko-soft);color:var(--ko)}
+.star{color:var(--gold)}
+.btn{appearance:none;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:9px 16px;border-radius:9px;font-size:.92rem;cursor:pointer;font-family:inherit;font-weight:600}
+.btn:hover{background:var(--navy-2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#eef2f8}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover{background:#a37526}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:#fff}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1eee6;font-weight:600;color:var(--ink)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0 16px}
+/* accordion */
+details.acc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow)}
+details.acc>summary{cursor:pointer;padding:16px 20px;font-family:var(--serif);font-size:1.15rem;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";font-family:var(--sans);font-size:1.3rem;color:var(--muted)}
+details.acc[open]>summary::after{content:"–"}
+details.acc .acc-body{padding:0 22px 18px;border-top:1px solid var(--line)}
+.key{background:var(--gold-soft);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.key b:first-child{color:#8a6220}
+/* points à connaître */
+.kp{display:flex;gap:14px;align-items:flex-start}
+.kp input{margin-top:6px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+.kp.done h4{text-decoration:line-through;color:var(--muted)}
+.kp h4{margin:0 0 4px}
+.progress{height:10px;background:#e9e5da;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#d6a650);width:0;transition:width .3s}
+/* cas pratiques */
+.case-card{cursor:pointer;transition:transform .12s, box-shadow .12s;display:flex;flex-direction:column;gap:8px}
+.case-card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(20,30,50,.12)}
+.case-card h4{margin:0;font-family:var(--serif);font-weight:normal;font-size:1.15rem;color:var(--navy)}
+.case-card p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.enonce{font-size:1rem}
+.enonce .qs{background:#f3f6fb;border-radius:10px;padding:12px 18px;margin-top:12px}
+textarea{width:100%;min-height:340px;border:1px solid #cfd6e2;border-radius:10px;padding:14px;font-family:var(--sans);font-size:.98rem;line-height:1.55;resize:vertical;background:#fffdf8}
+textarea:focus{outline:2px solid var(--navy-2);border-color:transparent}
+.meta{font-size:.82rem;color:var(--muted)}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score .big{font-family:var(--serif);font-size:2.6rem;color:var(--navy);line-height:1}
+.score .big small{font-size:1.1rem;color:var(--muted)}
+.fb-list{list-style:none;padding:0;margin:8px 0}
+.fb-list li{padding:10px 12px;border-radius:9px;margin-bottom:8px;border:1px solid var(--line);background:#fff}
+.fb-list li.ok{border-color:#bfe3cb;background:var(--ok-soft)}
+.fb-list li.mid{border-color:#f0d7a7;background:var(--mid-soft)}
+.fb-list li.ko{border-color:#efc4c4;background:var(--ko-soft)}
+.fb-list .t{font-weight:600}
+.fb-list .tip{display:block;font-size:.9rem;color:var(--ink-soft);margin-top:3px}
+.corrige{border-left:4px solid var(--navy-2);padding-left:16px}
+.corrige h4{color:var(--navy)}
+.notice{font-size:.85rem;color:var(--ink-soft);background:#f1eee6;border-radius:9px;padding:10px 14px}
+.chrono{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);min-width:64px;display:inline-block}
+.hidden{display:none!important}
+#result,#corrige{scroll-margin-top:120px}
+/* quiz */
+.q-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border:1px solid #cfd6e2;border-radius:9px;background:#fff;cursor:pointer;font:inherit}
+.q-opt:hover{background:#f3f6fb}
+.q-opt.good{background:var(--ok-soft);border-color:var(--ok)}
+.q-opt.bad{background:var(--ko-soft);border-color:var(--ko)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.82rem}
+@media (max-width:640px){
+  main{padding:20px 14px 70px}
+  h2{font-size:1.5rem}
+  .card{padding:16px}
+}
+@media print{
+  header.top,footer,.no-print{display:none}
+  details.acc{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><h1>Droit bancaire</h1><span class="tag">Révisions · points clés · cas pratiques corrigés</span></div>
+    <nav class="tabs" id="tabs">
+      <a href="#accueil" data-tab="accueil">Accueil</a>
+      <a href="#essentiel" data-tab="essentiel">★ À connaître</a>
+      <a href="#fiche" data-tab="fiche">Fiche de cours</a>
+      <a href="#methode" data-tab="methode">Méthode</a>
+      <a href="#cas" data-tab="cas">Cas pratiques</a>
+      <a href="#quiz" data-tab="quiz">Quiz express</a>
+      <a href="#sources" data-tab="sources">Articles & arrêts</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Fiche réalisée à partir des cours de droit bancaire. Vérifie toujours une date ou un article douteux avec ton cours ou ta professeure.</footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ================= CONTENU : POINTS À CONNAÎTRE ================= */
+const ESSENTIELS = [
+  {t:"Loi bancaire du 24 janvier 1984", d:"Texte fondateur du droit bancaire moderne : activité, contrôle et accès à l'activité bancaire. Donne une définition officielle de l'établissement de crédit. Rupture avec l'encadrement strict de 1945 (les « 3D » : décloisonnement, déréglementation, désintermédiation). Codifiée dans le Code monétaire et financier (ordonnance du 14 décembre 2000).", src:"Les deux cours : « À CONNAÎTRE IMPÉRATIVEMENT »"},
+  {t:"Article L110-1 du Code de commerce", d:"« La loi répute actes de commerce : […] toute opération de change, banque, courtage, activité d'émission et de gestion de monnaie électronique et tout service de paiement. » Conséquence : le droit bancaire est une branche du droit commercial et les banques font des actes de commerce.", src:"Ton cours : « Absolument connaître » / cours complet : « À CONNAÎTRE IMPÉRATIVEMENT »"},
+  {t:"Définition du droit bancaire (toute la section 4)", d:"Deux faces. 1) Droit des opérateurs : droit statutaire (il porte sur des personnes) et professionnel, qui fixe le statut des entreprises qui font le commerce de l'argent ; il relève de l'ordre public. 2) Droit des opérations : il régit les contrats au service du commerce de l'argent et emprunte aux autres droits (ex. lettre de change).", src:"Cours complet : « CONNAÎTRE TOUTE LA SECTION »"},
+  {t:"Article L511-1 du CMF", d:"Les établissements de crédit sont les entreprises dont l'activité consiste, pour leur propre compte et à titre de profession habituelle, à recevoir des fonds remboursables du public et à octroyer des crédits. Un établissement de crédit n'est pas forcément une banque (L511-9 CMF fixe les catégories).", src:"Section 4"},
+  {t:"La jurisprudence", d:"Ensemble des décisions rendues par les juridictions, en France et en Europe. Elle comble les vides du CMF, toujours en retard sur la réalité économique. Exemple : la Cour de cassation impose au prêteur un devoir de mise en garde de l'emprunteur non averti (Cass. ch. mixte, 29 juin 2007), absent du CMF.", src:"Cours complet : « À CONNAÎTRE »"},
+  {t:"Pourquoi le Comité de Bâle a été créé", d:"Créé fin 1974 par les gouverneurs des banques centrales du G10 (sous l'égide de la BRI), après la faillite de la banque allemande Herstatt et le choc pétrolier de 1973. But : renforcer la sécurité et la fiabilité du système financier. Missions : règles de contrôle prudentiel, bonnes pratiques, coopération internationale. Ratio Cooke (Bâle I, 1988) : fonds propres ≥ 8 % des crédits.", src:"Cours complet : « À CONNAÎTRE »"},
+  {t:"Comité de Bâle ≠ Conseil de stabilité financière", d:"Le CSF est créé par le G20 en 2009, financé par la BRI. Il est beaucoup plus large : 68 membres issus de 25 pays (banques centrales, mais aussi autorités nationales et internationales comme l'AMF, regroupements de banques). Il a la personnalité morale, donc une existence juridique. Il élabore des normes de stabilité financière et améliore la coopération en matière de supervision.", src:"Cours complet : « À CONNAÎTRE »"},
+  {t:"Conditions générales vs conditions tarifaires", d:"Conditions générales : règles contractuelles du fonctionnement du compte (date des relevés, déroulement des opérations). Conditions tarifaires : prix des services proposés avec le compte. Les deux sont remises au client avant l'ouverture et signées. Modification : projet communiqué au moins 2 mois avant ; sans refus du client, approbation tacite.", src:"Cours complet : « À CONNAÎTRE »"},
+  {t:"La rémunération du compte", d:"Intérêts créditeurs (rémunèrent le client) et intérêts débiteurs (rémunèrent la banque). Les intérêts débiteurs supposent un compte débiteur (= un crédit) et deux conditions : 1) une stipulation écrite dans la convention, 2) un taux déterminable (sinon restitution, ou taux légal si le taux n'est pas clair). Calcul sur 365 jours, TEG indiqué. Commissions : forfaitaires, dans les conditions tarifaires, certaines plafonnées (commission d'intervention : 8 € par opération).", src:"Cours complet : « À CONNAÎTRE »"},
+  {t:"Indépendance des comptes et ses exceptions", d:"Chaque compte est un contrat distinct : provision, intérêts, agios et saisie s'apprécient compte par compte. Exceptions, par stipulation écrite contraire : convention de compensation (la banque compense les soldes ; une saisie paralyse la compensation) et convention de fusion ou d'unité de compte.", src:"Cours complet : « stipulations contraires, À CONNAÎTRE »"},
+  {t:"Décret du 22 décembre 2008 (flèche)", d:"Liste les actes d'administration (gestion courante) et de disposition (actes graves qui engagent le patrimoine) pour les mineurs et majeurs protégés. Chaque parent fait seul les actes d'administration ; les actes de disposition exigent l'accord des deux parents.", src:"Cours complet : flèche"},
+  {t:"Loi LCB-FT : les 4 conséquences (flèche)", d:"1) Comptes anonymes interdits. 2) Vigilance constante, à degré variable. 3) Déclaration de soupçon à TRACFIN, sans informer le client et en s'abstenant de réaliser l'opération. 4) Service de conformité obligatoire. Défaut de déclaration : sanction par l'ACPR.", src:"Cours complet : flèches"},
+  {t:"Secret bancaire : protéger client et banquier (flèche)", d:"Le banquier ne divulgue pas les informations confidentielles (solde, crédits, négociations), même à un autre établissement. Exceptions : juge pénal, fisc, douanes, commissaire de justice, notaire, URSSAF, commissaires aux comptes, ACPR, TRACFIN.", src:"Cours complet : flèche"},
+  {t:"1929 ⇒ encadrement des banques (flèche)", d:"Le krach de 1929 provoque perte de confiance et retraits massifs ⇒ prise de conscience que les banques doivent être encadrées. Une 4e fonction de l'État apparaît à côté de la justice, de la police et de l'armée : l'encadrement de la fonction bancaire et de la monnaie.", src:"Cours complet : flèche"}
+];
+
+/* ================= CONTENU : FICHE DE COURS ================= */
+const FICHE = [
+{titre:"1. Histoire du droit bancaire", html:`
+<div class="table-wrap"><table><tr><th>Période</th><th>À retenir</th></tr>
+<tr><td>Vers -1750 av. J.-C.</td><td>Code d'Hammurabi : premières règles sur le prêt d'argent et de céréales.</td></tr>
+<tr><td>Empire romain</td><td>Les <i>argentarii</i> prêtent avec intérêt et tiennent des comptes. Droit bancaire déjà précis.</td></tr>
+<tr><td>Jusqu'au bas Moyen Âge</td><td>Surtout des opérations de caisse : dépôts et retraits.</td></tr>
+<tr><td>XIe s. – Renaissance</td><td>Croisades : relance des échanges. L'Italie domine (Venise). Prêt sur gage et prêt à intérêt (interdit par le droit canon et le droit coranique, contourné via des banquiers juifs et protestants). Lettre de change dans les foires.</td></tr>
+<tr><td>Renaissance – XVIIIe s.</td><td>Grandes familles de banquiers (Médicis, Strozzi). Apparition du chèque. 1640 : premiers billets de banque en Angleterre.</td></tr>
+<tr><td>XIXe s.</td><td>Révolution industrielle : monnaie fiduciaire (pièces, billets) et scripturale (chèques). Code de commerce de 1807 : les sociétés de capitaux facilitent la création de banques (Société Générale, Crédit Lyonnais).</td></tr>
+<tr><td>1929</td><td>Krach ⇒ prise de conscience de la nécessité d'encadrer les banques. Roosevelt sépare banques d'affaires et banques de dépôt.</td></tr>
+<tr><td>19 juin 1930</td><td>Première loi française d'encadrement : moraliser la profession.</td></tr>
+<tr><td>13 et 14 juin 1941</td><td>Contrôle des banques, organismes professionnels, association professionnelle des banques.</td></tr>
+<tr><td>2 décembre 1945</td><td>Loi de nationalisation et d'organisation du crédit (programme du CNR) : l'État possède les grandes banques.</td></tr>
+<tr><td>1965</td><td>Les femmes mariées ouvrent librement un compte. Forte bancarisation.</td></tr>
+<tr><td><b>24 janvier 1984</b> <span class="star">★</span></td><td><b>Loi bancaire</b> : activité, contrôle et accès à l'activité. Les « 3D ».</td></tr>
+<tr><td>14 décembre 2000</td><td>Code monétaire et financier, modifié par la loi MURCEF (2001).</td></tr>
+</table></div>`},
+{titre:"2. Les sources du droit bancaire", html:`
+<h4>Sources nationales</h4>
+<p><b>Sources écrites.</b> Loi de 1984 <span class="star">★</span>, codifiée dans le CMF (7 livres : monnaie, produits, services, marchés, prestataires de services, institutions, outre-mer). Le CMF dépend de Bercy et évolue en retard. Il est complété par les normes de la Banque de France et de l'ACPR (pouvoir normatif) et par les chartes de bonne conduite des banques. Ordonnances de 2009 et 2017 sur les prestataires de services de paiement (PSP).</p>
+<p><b>Les usages.</b> Règle non écrite née d'une pratique professionnelle répétée. Le <b>parère</b> atteste l'existence d'un usage. Usages censurés : les <b>dates de valeur</b> sur dépôts d'espèces (Cass. com., 6 avril 1993) et l'<b>année lombarde</b> (intérêts sur 360 jours, condamnée en 2013 : calcul sur 365/366 jours).</p>
+<div class="key"><b>À connaître :</b> la <b>jurisprudence</b> = ensemble des décisions des tribunaux. Elle comble les vides de la loi (ex. devoir de mise en garde de l'emprunteur).</div>
+<h4>Sources européennes</h4>
+<ul>
+<li>Directives de coordination bancaire de 1977 et 1989 : marché unique bancaire dès 1993 et <b>passeport européen</b> (un agrément vaut dans toute l'UE).</li>
+<li>Euro : 1999, pièces et billets en janvier 2002.</li>
+<li><b>Union bancaire (2014)</b> : MSU (surveillance unique), MRU (résolution unique), SEAD (assurance des dépôts, encore en projet).</li>
+<li><b>SEBC</b> : la BCE et les banques centrales nationales (dont la Banque de France).</li>
+</ul>
+<h4>Sources internationales</h4>
+<ul>
+<li>Conventions de Genève de 1930 et 1931 (lettre de change, chèque) : base du <b>Credoc</b> (crédit documentaire).</li>
+<li><b>Comité de Bâle</b> (1974, G10) <span class="star">★</span> : Bâle I (1988, ratio Cooke 8 %), Bâle II (2004), Bâle III (après Lehman Brothers, 2008), Bâle IV (application progressive). 28 pays aujourd'hui.</li>
+<li><b>Conseil de stabilité financière</b> (G20, 2009) <span class="star">★</span> : 68 membres, 25 pays, personnalité morale.</li>
+</ul>`},
+{titre:"3. Le secteur bancaire", html:`
+<h4>5 fonctions</h4>
+<ol><li>Réception des dépôts et tenue des comptes (inclusion sociale).</li><li>Financement de l'économie.</li><li>Fourniture des moyens de paiement (concurrence des prestataires : Wero, Visa…).</li><li>Collecte de l'épargne.</li><li>Intermédiation et création monétaire : transformation d'échéances (épargne courte prêtée à long terme).</li></ol>
+<h4>Poids en France</h4>
+<p>Environ 400 établissements dont moins de 180 banques, 25 000 agences, 99 % de la population bancarisée. 3 % du PIB (5 % avec la finance), 2 % de l'emploi privé, 40 000 recrutements par an (98 % en CDI, 60 % de femmes).</p>
+<h4>Défis</h4>
+<ul><li><b>Désintermédiation</b> : titres de créance négociables, crowdfunding.</li><li><b>Shadow banking</b> : financement hors système réglementé, licite mais déstabilisant.</li><li><b>Technologies</b> : blockchain (transparente, sécurisée, décentralisée ; reconnue en 2016) ; la cryptomonnaie n'est pas une monnaie juridique (pas de banque centrale). Christine Lagarde veut l'encadrer.</li></ul>`},
+{titre:"4. Définition du droit bancaire ★", html:`
+<div class="key"><b>Toute la section est à connaître.</b></div>
+<p><b>A. Droit des opérateurs.</b> Branche du droit commercial : art. <b>L110-1 C. com.</b> <span class="star">★</span> (les opérations de banque sont des actes de commerce). Droit <b>statutaire</b> et <b>professionnel</b>, d'ordre public. Art. <b>L511-1 CMF</b> : définition de l'établissement de crédit. Art. <b>L511-9 CMF</b> : catégories d'agrément. Un établissement de crédit n'est pas forcément une banque.</p>
+<p><b>B. Droit des opérations.</b> Il régit les contrats au service du commerce de l'argent et emprunte aux autres droits (lettre de change du Code de commerce).</p>
+<h4>Évolution</h4>
+<p>Bancarisation totale, contentieux du droit au compte, actions de groupe. Dépendance aux crises internationales. Diversification (assurance, marchés). Loi Lagarde du 1er juillet 2010 (crédit à la consommation). Enjeux des données et de l'écologie.</p>`},
+{titre:"5. Les clients : capacité", html:`
+<p>Contrat ⇒ les <b>3 C</b> : capacité, consentement (sans erreur, dol, violence), contenu (licite et certain). Art. <b>1145 C. civ.</b> : toute personne physique peut contracter sauf incapacité prévue par la loi.</p>
+<h4>Le mineur</h4>
+<ul>
+<li>Il a des droits mais ne les exerce pas seul : ses <b>représentants légaux</b> agissent. Le mineur émancipé (dès 16 ans) a quasiment la capacité d'un majeur.</li>
+<li>Chaque parent fait seul les <b>actes conservatoires et d'administration</b> ; les <b>actes de disposition</b> exigent l'accord des deux. Liste : <b>décret du 22 décembre 2008</b>.</li>
+<li>Selon le cours : le premier compte = accord des 2 parents ; le second = un seul parent suffit.</li>
+<li><b>Livret A</b> : ouverture seul ; retraits seul dès <b>16 ans</b>, sauf opposition du représentant légal.</li>
+<li>Dépôts seuls par l'usage. Pas de crédit seul (acte de disposition).</li>
+</ul>
+<h4>Le majeur protégé</h4>
+<div class="table-wrap"><table><tr><th>Régime</th><th>Effet</th></tr>
+<tr><td>Sauvegarde de justice (le plus léger)</td><td>Le majeur garde l'exercice de ses droits : il ouvre et ferme son compte.</td></tr>
+<tr><td>Curatelle (intermédiaire)</td><td>Actes d'administration seul ; actes de disposition avec l'<b>assistance du curateur</b>.</td></tr>
+<tr><td>Tutelle (le plus strict)</td><td>Le majeur ne fait pas fonctionner son compte : le <b>tuteur</b> le représente pour l'administration ; disposition = autorisation du <b>juge des tutelles</b> ou du conseil de famille.</td></tr></table></div>
+<p>Le banquier vérifie qui est le représentant en poste : un ancien tuteur remplacé n'a plus de pouvoir.</p>
+<h4>Les personnes mariées</h4>
+<p>Pas une incapacité. Depuis 1965, chaque époux ouvre seul un compte de dépôt sans informer l'autre (<b>art. 221 C. civ.</b>). Le banquier n'a pas à connaître le régime matrimonial, sauf crédit associé. Régime légal : gains et solde créditeur appartiennent à la communauté.</p>
+<h4>Les personnes morales</h4>
+<ul><li><b>Société en formation</b> : pas de personnalité morale. Compte ouvert au nom de la société en formation avec statuts datés et signés ; actes repris après immatriculation. Sinon, celui qui a agi (« soi-disant fondateur ») reste tenu.</li>
+<li>Vérifier le <b>représentant légal</b> (statuts, Kbis). Un salarié doit avoir une <b>délégation de pouvoir</b>.</li></ul>`},
+{titre:"6. Établissements, agrément, règles prudentielles", html:`
+<div class="table-wrap"><table><tr><th>Catégorie (L511-9 CMF)</th><th>Particularité</th></tr>
+<tr><td>Banque</td><td>Agrément le plus large : toutes les opérations de banque.</td></tr>
+<tr><td>Banque mutualiste ou coopérative</td><td>Même agrément, statut coopératif (clients = sociétaires) : Crédit Agricole, BPCE, Crédit Mutuel.</td></tr>
+<tr><td>Établissement de crédit spécialisé</td><td>Crédit-bail, affacturage, crédit conso (Sofinco, Cofidis).</td></tr>
+<tr><td>Établissement de crédit et d'investissement</td><td>Activités de marché.</td></tr>
+<tr><td>Caisse de crédit municipal</td><td>Anciens monts-de-piété, prêt sur gage.</td></tr></table></div>
+<p>Autres : sociétés de financement, établissements de paiement (PSP : PayPal), établissements de monnaie électronique. Le monopole bancaire n'est plus total.</p>
+<h4>L'agrément</h4>
+<ul><li><b>Conditions</b> : forme juridique adaptée (SA, pas de SARL ; statut coopératif possible), moyens techniques et financiers (contrôle interne, capital ≥ 5 millions d'euros), dirigeants (au moins deux, honorables et compétents), actionnaires solides.</li>
+<li><b>Procédure</b> : dossier à l'ACPR ⇒ avis transmis à la BCE ⇒ décision BCE notifiée via l'ACPR. Accord, refus ou agrément partiel. Valable dans toute l'UE.</li>
+<li><b>Retrait</b> (parallélisme des formes) : à la demande de l'établissement, à l'initiative de l'ACPR, ou en sanction (ACPR ⇒ BCE), avec liquidation. Les placements faits sans agrément sont restitués ; les crédits en cours continuent jusqu'à leur terme.</li></ul>
+<h4>Exercice illégal</h4>
+<p>Sanctions disciplinaires et pénales (art. L571-3 CMF). <b>Ass. plén., 4 mars 2005</b> : la seule méconnaissance de l'exigence d'agrément n'entraîne pas la nullité des contrats. Déjà : Cass. 1re civ. 1982 (prêt) et Cass. com. 1991 (crédit-bail). La chambre criminelle refuse au client de se constituer partie civile.</p>
+<h4>Règles prudentielles</h4>
+<p><b>Quantitatives</b> : ratios de solvabilité de Bâle, contrôlés par le contrôle interne, les commissaires aux comptes, l'ACPR et la BCE. <b>Qualitatives</b> : dissociation des fonctions, cumul des mandats limité (1 exécutif + 2 non exécutifs, ou 4 non exécutifs), comités spécialisés, contrôle interne indépendant, séparation des activités (loi du 26 juillet 2013), comité des rémunérations.</p>`},
+{titre:"7. Les devoirs du banquier", html:`
+<p>Applicables à tous les établissements, même ayant perdu leur agrément. D'origine surtout jurisprudentielle.</p>
+<p><b>1. Non-ingérence (non-immixtion)</b> — arrêt de 1930 selon le cours. Le banquier ne s'immisce pas dans les affaires du client, il exécute. <b>Limite : l'anomalie apparente</b> (ex. chèque non signé) qu'il doit déceler et signaler ; il n'est pas responsable d'une anomalie non apparente.</p>
+<p><b>2. Vigilance renforcée (LCB-FT)</b> — première directive en 1991, quatre jusqu'en 2015. Comptes anonymes interdits ; vigilance constante ; <b>déclaration de soupçon à TRACFIN sans informer le client</b>, en suspendant l'opération ; service de conformité. Sanction ACPR en cas d'omission.</p>
+<p><b>3. Secret bancaire</b> — confidentialité, même entre établissements. Exceptions : juge pénal, fisc, douanes, commissaire de justice, notaire, URSSAF, commissaires aux comptes, ACPR, TRACFIN.</p>
+<p><b>4. Information et mise en garde</b> — asymétrie d'information ; devoir renforcé pour le particulier. Mise en garde de l'emprunteur non averti contre l'endettement excessif (Cass. ch. mixte, 29 juin 2007).</p>`},
+{titre:"8. Les autorités de tutelle", html:`
+<div class="table-wrap"><table><tr><th>Autorité</th><th>Rôle</th></tr>
+<tr><td>ACPR (2010, nom actuel 2013)</td><td>Agrément avec la BCE, contrôle prudentiel, sanctions, protection des consommateurs.</td></tr>
+<tr><td>AMF</td><td>Réguler, superviser, informer, protéger : marchés financiers.</td></tr>
+<tr><td>CCLRF / CCSF / HCSF</td><td>Avis sur les textes ; avis sur les relations banques-clients ; stabilité financière.</td></tr>
+<tr><td>Banque de France</td><td>Eurosystème. Stratégie monétaire, stabilité financière, services (fichiers d'incidents, cotation, surendettement, droit au compte).</td></tr>
+<tr><td>BCE (MSU)</td><td>Supervision directe des grandes banques, agréments.</td></tr>
+<tr><td>ABE, AEMF, AEAPP</td><td>Agences européennes : banques, marchés, assurances et pensions.</td></tr></table></div>`},
+{titre:"9. Les comptes : ouverture et fonctionnement", html:`
+<h4>Ouverture</h4>
+<ul><li>Contrat <i>intuitu personae</i>, liberté des deux parties.</li>
+<li><b>Droit au compte (L312-1 CMF)</b> : après un refus, la Banque de France désigne un établissement qui doit ouvrir le compte avec les services bancaires de base gratuits. Aussi pour les détenus.</li>
+<li><b>CG et CT remises avant l'ouverture</b> <span class="star">★</span>. Modification : projet communiqué au moins <b>2 mois</b> avant ⇒ approbation tacite sans refus.</li>
+<li>Contrôle d'identité (pièce d'identité, Kbis). Consulter le fichier des incidents avant de délivrer un chéquier.</li></ul>
+<h4>Fonctionnement</h4>
+<ul><li>Titulaire, représentant légal ou mandataire : vérifier que le mandat est toujours valable.</li>
+<li><b>Compte indivis</b> : signature de tous ; solidarité des cotitulaires si elle est stipulée.</li>
+<li><b>Compte joint</b> : solidarité active (chacun agit seul) ; solidarité passive si clause ; chacun peut dénoncer la solidarité.</li>
+<li>Le banquier est <b>dépositaire et mandataire</b> : célérité et diligence ; affectation générale.</li>
+<li><b>Relevé</b> au moins mensuel ; absence de protestation = présomption (simple) d'approbation. <b>13 mois</b> pour contester une opération de paiement non autorisée (L133-24 CMF) ; ensuite, au client de prouver (jusqu'à 5 ans).</li></ul>`},
+{titre:"10. Rémunération, saisie, indépendance, clôture", html:`
+<h4>Rémunération ★</h4>
+<p>Intérêts créditeurs sur comptes à vue : longtemps interdits, autorisés depuis la condamnation de 2004 (affaire d'une banque espagnole), rares. Intérêts débiteurs : compte débiteur (= crédit) + <b>stipulation écrite</b> + <b>taux déterminable</b> ; sinon restitution / taux légal. 365 jours, TEG. Commissions forfaitaires, plafonnées pour certaines (8 € par intervention).</p>
+<h4>Saisie</h4>
+<p>Solde créditeur (provisoire ou définitif). <b>Titre exécutoire</b>. Sommes insaisissables (RSA…) et solde bancaire insaisissable. Saisie-attribution, saisie administrative à tiers détenteur, saisie conservatoire. 15 jours pour régulariser les opérations en cours.</p>
+<h4>Indépendance des comptes ★</h4>
+<p>Chaque compte = un contrat. Exceptions écrites : convention de compensation, convention de fusion (unité de compte).</p>
+<h4>Épargne réglementée</h4>
+<p>Livret A (taux fixé par l'État), PEL (taux fixe, bonifié si projet immobilier).</p>
+<h4>Clôture</h4>
+<ul><li>Client : à tout moment, préavis de 30 jours maximum.</li>
+<li>Banque : préavis d'au moins <b>2 mois</b>, notifié.</li>
+<li>Décès / dissolution : clôture. Incapacité : compte transformé.</li>
+<li>Effets : liquidation, restitution des moyens de paiement, chèques émis avant la clôture payés si provision, solde définitif exigible ; taux conventionnel s'il est prévu dans les CG/CT, sinon taux légal.</li></ul>`}
+];
+
+/* ================= SOURCES ================= */
+const SOURCES = [
+ ["Art. L110-1 C. com.","Les opérations de banque sont des actes de commerce","Nature du droit bancaire"],
+ ["Art. L511-1 CMF","Définition de l'établissement de crédit","Une entité reçoit des fonds et prête"],
+ ["Art. L511-9 CMF","Catégories d'agrément","Qualifier un établissement"],
+ ["Art. L571-3 CMF","Sanction pénale de l'exercice illégal","Activité bancaire sans agrément"],
+ ["Ass. plén., 4 mars 2005","Le défaut d'agrément n'annule pas les contrats","L'emprunteur demande la nullité du prêt"],
+ ["Art. 1145 C. civ.","Capacité de contracter, sauf incapacité légale","Mineur ou majeur protégé"],
+ ["Décret du 22 décembre 2008","Actes d'administration / de disposition","Un parent ou un tuteur peut-il agir seul ?"],
+ ["CMF (Livret A)","Ouverture seul ; retrait seul dès 16 ans sauf opposition","Mineur et livret A"],
+ ["Art. 221 C. civ.","Chaque époux ouvre seul un compte de dépôt","Conflit entre époux"],
+ ["Art. L312-1 CMF","Droit au compte","Refus d'ouverture"],
+ ["Art. L133-24 CMF","13 mois pour contester une opération de paiement","Contestation d'un prélèvement"],
+ ["Arrêt de 1930 (cours)","Devoir de non-ingérence","Reproche de ne pas avoir arrêté le client"],
+ ["Cass. ch. mixte, 29 juin 2007","Devoir de mise en garde (emprunteur non averti)","Crédit excessif"],
+ ["Cass. com., 6 avril 1993","Dates de valeur sur dépôts d'espèces sanctionnées","Dépôt crédité en retard"],
+ ["Cass. 2013 (année lombarde)","Intérêts sur 365 jours","Calcul sur 360 jours"],
+ ["Ass. plén., 1995 (cours)","Modification unilatérale des conditions admise","Changement de tarifs"],
+ ["Directives LCB-FT (dès 1991)","Vigilance, déclaration TRACFIN","Opération suspecte"]
+];
+
+/* ================= SUJETS D'ARGUMENTATION ================= */
+const ARGU = [
+ {sujet:"L'agrément en droit bancaire", plan:`<p><b>Accroche :</b> depuis la loi du 24 janvier 1984, nul ne peut faire le commerce de l'argent sans y avoir été autorisé. <b>Définitions :</b> agrément, établissement de crédit (L511-1 CMF). <b>Problématique :</b> l'agrément est-il un filtre efficace pour protéger les clients et le système bancaire ?</p>
+<p><b>I. Un accès à la profession strictement encadré</b><br>A. Des conditions exigeantes (forme juridique, capital de 5 M€, dirigeants honorables et compétents, actionnaires solides)<br>B. Une procédure européanisée (ACPR puis BCE ; passeport européen ; catégories de L511-9)</p>
+<p><b>II. Un agrément évolutif et sanctionné</b><br>A. Un agrément modulable et révocable (extension, réduction, retrait ; parallélisme des formes)<br>B. Une sanction de l'exercice illégal qui épargne les contrats (L571-3 CMF ; Ass. plén. 4 mars 2005 ; protection du client)</p>`},
+ {sujet:"Opposition et contestation", plan:`<p><b>Accroche :</b> le client n'est pas sans défense face à sa banque : il peut s'opposer à une opération ou contester ce qui a été fait. <b>Définitions :</b> opposition (empêcher une opération à venir), contestation (remettre en cause une opération passée ou une condition). <b>Problématique :</b> quels moyens le droit donne-t-il au client pour garder la maîtrise de son compte ?</p>
+<p><b>I. S'opposer : agir avant l'opération</b><br>A. L'opposition aux conditions nouvelles (projet 2 mois avant, refus possible, sinon approbation tacite)<br>B. L'opposition du représentant légal (retraits du mineur de 16 ans sur livret A) et aux moyens de paiement</p>
+<p><b>II. Contester : agir après l'opération</b><br>A. La contestation des relevés (présomption simple d'approbation ; 13 mois, L133-24 CMF ; jusqu'à 5 ans en prouvant)<br>B. La contestation des frais et intérêts (stipulation écrite, taux, année lombarde, dates de valeur)</p>`}
+];
+/* ================= CAS PRATIQUES =================
+   Chaque élément attendu : label, pts, groups (liste de groupes de mots-clés ;
+   un groupe est trouvé si UN de ses mots apparaît), need (nb de groupes requis),
+   tip (conseil affiché si l'élément manque).                                  */
+const CAS = [
+{
+ id:"mineur", titre:"Le livret de Léa", theme:"Clients : le mineur", niveau:"Facile", duree:30,
+ enonce:`<p>Léa, 15 ans, non émancipée, se présente seule à la Banque du Nord pour ouvrir un livret A et y déposer 300 € gagnés en faisant du baby-sitting.</p>
+<p>Un an plus tard, le jour de ses 16 ans, elle veut retirer seule 200 € de ce livret. Mais la veille, son père a adressé une lettre à la banque pour s'opposer à tout retrait.</p>
+<p>Léa souhaite aussi ouvrir son tout premier compte courant avec une carte de paiement. Ses parents sont séparés et seule sa mère vient signer. Enfin, elle demande un petit crédit de 1 500 € pour acheter un scooter.</p>`,
+ questions:["Léa pouvait-elle ouvrir seule son livret A et y déposer ses 300 € ?","La banque doit-elle accepter le retrait de 200 € ?","La signature de la mère suffit-elle pour le compte courant ?","Léa peut-elle obtenir le crédit ?"],
+ elements:[
+  {label:"Incapacité du mineur et rôle des représentants légaux", pts:2, groups:[["mineur"],["représentant","parents","incapa"]], tip:"Pose le principe : le mineur non émancipé a des droits mais ne peut pas les exercer seul ; ce sont ses représentants légaux qui agissent (art. 1145 C. civ.)."},
+  {label:"Exception : ouverture seule d'un livret A", pts:2, groups:[["livret a"],["seul","sans ses parents","sans l'intervention","sans représentant"]], tip:"Le CMF permet au mineur d'ouvrir seul un livret A, et l'usage lui permet de déposer seul de l'argent."},
+  {label:"Retrait seul dès 16 ans, sauf opposition", pts:3, groups:[["16 ans","seize ans"],["opposition","oppose","s'opposer"]], tip:"Règle clé : dès 16 ans, le mineur retire seul sur son livret A SAUF opposition de son représentant légal."},
+  {label:"Application : la banque doit refuser le retrait", pts:2, groups:[["refuse","ne peut pas retirer","ne pourra pas","pas autoris","ne doit pas accepter","bloqu","pas retirer","doit refuser"]], tip:"Tranche : le père s'est opposé par écrit, la banque doit refuser, sinon elle engage sa responsabilité."},
+  {label:"Actes d'administration / de disposition (décret 2008)", pts:3, groups:[["administration"],["disposition"],["2008","décret"]], need:2, tip:"Qualifie chaque acte : administration (gestion courante) ou disposition (acte grave). Cite le décret du 22 décembre 2008."},
+  {label:"Premier compte : accord des deux parents (selon le cours)", pts:2, groups:[["deux parents","2 parents","les deux","accord des parents","double signature","père et la mère","pere et mere","second parent","autre parent"]], tip:"D'après ton cours, l'ouverture du premier compte exige l'accord des deux parents (un seul suffit pour un second compte). Parents séparés : risque de contestation."},
+  {label:"Crédit = acte de disposition, impossible seul", pts:2, groups:[["crédit","prêt"],["disposition"]], tip:"Le crédit engage le patrimoine : c'est un acte de disposition, que Léa ne peut pas faire seule (accord des deux parents)."}
+ ],
+ corrige:`<h4>1. L'ouverture du livret A</h4>
+<p><b>Problème :</b> un mineur non émancipé peut-il ouvrir seul un livret A et y déposer des fonds ?</p>
+<p><b>En droit :</b> toute personne peut contracter sauf incapacité prévue par la loi (art. 1145 C. civ.). Le mineur non émancipé a la capacité de jouissance mais pas d'exercice : ses représentants légaux agissent pour lui. Par exception, le CMF permet au mineur d'ouvrir seul un livret A. L'usage lui permet aussi de déposer seul de l'argent sur son compte.</p>
+<p><b>En l'espèce :</b> Léa, 15 ans, n'est pas émancipée. Mais l'ouverture d'un livret A et le dépôt de 300 € entrent dans l'exception.</p>
+<p><b>Conclusion :</b> Léa pouvait ouvrir seule son livret A et y déposer ses 300 €.</p>
+<h4>2. Le retrait de 200 €</h4>
+<p><b>Problème :</b> un mineur de 16 ans peut-il retirer seul des fonds de son livret A malgré l'opposition d'un parent ?</p>
+<p><b>En droit :</b> à partir de 16 ans, le mineur peut retirer seul les sommes de son livret A, sauf opposition de son représentant légal.</p>
+<p><b>En l'espèce :</b> Léa a bien 16 ans, mais son père, représentant légal, s'est opposé par lettre la veille.</p>
+<p><b>Conclusion :</b> la banque doit refuser le retrait. Si elle l'exécutait, elle engagerait sa responsabilité envers le père.</p>
+<h4>3. Le compte courant</h4>
+<p><b>Problème :</b> l'accord d'un seul parent suffit-il pour ouvrir le premier compte d'un mineur ?</p>
+<p><b>En droit :</b> chaque parent peut faire seul les actes conservatoires et d'administration ; les actes de disposition exigent l'accord des deux. Le décret du 22 décembre 2008 liste ces actes. Selon le cours, l'ouverture du premier compte exige l'accord des deux parents ; pour un second compte, l'accord d'un seul suffit.</p>
+<p><b>En l'espèce :</b> il s'agit du premier compte de Léa, ses parents sont séparés et seule la mère signe. Le père pourrait contester l'acte.</p>
+<p><b>Conclusion :</b> la banque doit exiger l'accord du père avant d'ouvrir le compte.</p>
+<h4>4. Le crédit</h4>
+<p><b>Problème :</b> un mineur peut-il souscrire seul un crédit ?</p>
+<p><b>En droit :</b> un crédit engage le patrimoine : c'est un acte de disposition, qui exige l'accord des deux représentants légaux.</p>
+<p><b>En l'espèce :</b> Léa demande seule 1 500 €.</p>
+<p><b>Conclusion :</b> elle ne peut pas obtenir seule ce crédit ; il faudrait l'accord de ses deux parents, et la banque reste libre de refuser.</p>`
+},
+{
+ id:"majeur", titre:"Papi Marcel sous curatelle", theme:"Clients : le majeur protégé", niveau:"Moyen", duree:35,
+ enonce:`<p>Marcel, 82 ans, a été placé sous curatelle après plusieurs oublis graves. Son neveu Paul est désigné curateur.</p>
+<p>Marcel se présente seul au guichet de sa banque pour retirer 50 € pour ses courses. Le même jour, il demande seul la clôture de son PEL pour donner 30 000 € à son petit-fils.</p>
+<p>Six mois plus tard, l'état de Marcel s'aggrave : le juge prononce une tutelle et désigne sa fille Anne comme tutrice, à la place de Paul. La banque reçoit une copie du jugement le 2 mai. Le 10 mai, Paul se présente au guichet et ordonne un virement de 5 000 € du compte de Marcel vers son propre compte. Le guichetier l'exécute.</p>`,
+ questions:["La banque peut-elle accepter le retrait de 50 € ?","Peut-elle clôturer le PEL et virer 30 000 € à la demande de Marcel seul ?","Quelle est la responsabilité de la banque pour le virement ordonné par Paul ?"],
+ elements:[
+  {label:"Qualification : majeur protégé, régime de curatelle", pts:1, groups:[["curatelle"],["majeur protégé","majeur incapable","incapac","1145"]], need:1, tip:"Identifie le régime : la curatelle est le régime intermédiaire entre la sauvegarde de justice et la tutelle."},
+  {label:"Curatelle : actes d'administration faits seul", pts:3, groups:[["administration","gestion courante","acte courant"],["seul"]], tip:"Sous curatelle, le majeur fait seul les actes d'administration : le retrait de 50 € pour ses courses en est un."},
+  {label:"Curatelle : actes de disposition avec l'assistance du curateur", pts:3, groups:[["disposition"],["assistance","assisté","curateur"]], tip:"La clôture d'un PEL et un don de 30 000 € sont des actes de disposition : il faut l'assistance du curateur."},
+  {label:"Tutelle : le tuteur représente le majeur", pts:2, groups:[["tutelle"],["tuteur","tutrice","représent"]], tip:"Sous tutelle, le majeur ne fait plus fonctionner son compte : le tuteur le représente."},
+  {label:"Juge des tutelles / conseil de famille pour la disposition", pts:1, groups:[["juge des tutelles","conseil de famille","juge"]], tip:"Même le tuteur a besoin de l'autorisation du juge des tutelles (ou du conseil de famille) pour un acte de disposition."},
+  {label:"Obligation de vérifier les pouvoirs du représentant", pts:3, groups:[["vérifi","contrôl"],["pouvoir","mandat","jugement","qualité","plus curateur","n'est plus","ancien"]], tip:"La banque doit vérifier qui est le représentant en poste. Paul n'a plus aucun pouvoir depuis le jugement, que la banque a reçu."},
+  {label:"Faute et responsabilité de la banque", pts:3, groups:[["responsab","faute"],["rembours","restitu","répar","dommages","recrédit","indemn"]], tip:"Conclus : la banque a commis une faute, elle doit recréditer / indemniser Marcel (puis se retourner contre Paul)."}
+ ],
+ corrige:`<h4>1. Le retrait de 50 €</h4>
+<p><b>Problème :</b> un majeur sous curatelle peut-il effectuer seul un retrait d'argent ?</p>
+<p><b>En droit :</b> il existe trois régimes de protection : sauvegarde de justice, curatelle, tutelle. Sous curatelle, le majeur accomplit seul les actes d'administration ; il lui faut l'assistance du curateur pour les actes de disposition (décret du 22 décembre 2008).</p>
+<p><b>En l'espèce :</b> un retrait de 50 € pour des courses est un acte de gestion courante.</p>
+<p><b>Conclusion :</b> la banque peut l'accepter.</p>
+<h4>2. La clôture du PEL et le don de 30 000 €</h4>
+<p><b>Problème :</b> le majeur sous curatelle peut-il seul clôturer un produit d'épargne et donner une somme importante ?</p>
+<p><b>En droit :</b> les actes de disposition, qui engagent durablement le patrimoine, exigent l'assistance du curateur.</p>
+<p><b>En l'espèce :</b> clôturer le PEL et donner 30 000 € sont des actes de disposition. Paul, curateur, n'est pas là.</p>
+<p><b>Conclusion :</b> la banque doit refuser tant que le curateur n'assiste pas Marcel (double signature).</p>
+<h4>3. Le virement ordonné par Paul</h4>
+<p><b>Problème :</b> la banque engage-t-elle sa responsabilité en exécutant l'ordre d'une personne qui n'a plus le pouvoir de représenter le client ?</p>
+<p><b>En droit :</b> sous tutelle, le majeur est représenté par son tuteur ; les actes de disposition exigent en plus l'autorisation du juge des tutelles ou du conseil de famille. Le banquier doit vérifier que la personne qui agit est bien le représentant légal en poste et que son mandat est valable. Le cours le souligne : un ancien tuteur peut vider les comptes si la banque ne contrôle pas.</p>
+<p><b>En l'espèce :</b> depuis le jugement, la tutrice est Anne. Paul n'a plus aucun pouvoir, et la banque le savait : elle avait reçu le jugement le 2 mai. De plus, un virement de 5 000 € vers le compte de Paul est un acte grave.</p>
+<p><b>Conclusion :</b> la banque a commis une faute. Elle engage sa responsabilité envers Marcel, représenté par Anne, et devra recréditer les 5 000 €. Elle pourra ensuite se retourner contre Paul.</p>`
+},
+{
+ id:"epoux", titre:"Le compte de Sophie", theme:"Clients : époux et compte joint", niveau:"Moyen", duree:35,
+ enonce:`<p>Sophie et Karim sont mariés sans contrat de mariage.</p>
+<p>Sophie ouvre seule un compte de dépôt à la Banque Rhône, sur lequel elle fait verser son salaire. Karim l'apprend. Il exige que la banque lui communique le solde de ce compte, puis demande sa clôture.</p>
+<p>Par ailleurs, le couple a un compte joint à la Banque du Nord, avec une clause de solidarité passive. Karim, qui joue en ligne, y a laissé un découvert de 4 000 €. La banque réclame la totalité à Sophie, qui ne veut plus rien avoir à faire avec ce compte.</p>`,
+ questions:["Sophie pouvait-elle ouvrir ce compte seule ? Karim peut-il obtenir le solde ou faire clôturer le compte ?","Sophie doit-elle payer les 4 000 € ?","Comment peut-elle se protéger pour l'avenir ?"],
+ elements:[
+  {label:"Chaque époux ouvre seul un compte de dépôt (art. 221 C. civ.)", pts:3, groups:[["221","ouvrir seul","ouvrir seule","sans le consentement","sans l'accord","sans en informer","librement","seule un compte"],["époux","conjoint","mari","marié"]], tip:"Cite l'art. 221 C. civ. : depuis 1965, chaque époux ouvre seul un compte de dépôt, quel que soit le régime matrimonial."},
+  {label:"Le banquier n'a pas à connaître le régime matrimonial", pts:1, groups:[["régime matrimonial"]], tip:"Le banquier n'a pas à connaître le régime matrimonial (sauf crédit associé au compte)."},
+  {label:"Secret bancaire opposable au conjoint", pts:3, groups:[["secret"],["conjoint","mari","karim","époux","tiers"]], tip:"Karim est un tiers au contrat : la banque doit lui opposer le secret bancaire."},
+  {label:"Seule la titulaire peut clôturer", pts:1, groups:[["titulaire"]], tip:"Seul le titulaire du compte (Sophie) peut demander sa clôture."},
+  {label:"Régime légal : salaires et solde dans la communauté", pts:1, groups:[["communauté"]], tip:"Nuance : sans contrat, les gains et le solde créditeur sont des biens communs, mais cela regarde les époux, pas la banque."},
+  {label:"Compte joint : solidarité active", pts:1, groups:[["solidarité active","chaque cotitulaire","chacun des cotitulaires","fonctionner seul","chacun peut"]], tip:"Rappelle que le compte joint repose sur la solidarité active : chacun le fait fonctionner seul."},
+  {label:"Solidarité passive : la banque peut réclamer tout à Sophie", pts:3, groups:[["solidarité passive","solidairement","solidaire"],["totalité","4 000","4000","intégralité","tout","l'un","entier"]], tip:"Avec une clause de solidarité passive, la banque peut réclamer la totalité de la dette à l'un des cotitulaires."},
+  {label:"Recours de Sophie contre Karim", pts:1, groups:[["recours","se retourner","contre karim","rembourser sa part"]], tip:"Sophie, après avoir payé, peut se retourner contre Karim."},
+  {label:"Dénonciation de la solidarité pour l'avenir", pts:2, groups:[["dénonc","mettre fin","résili","désolidaris","clôtur"]], tip:"Chaque cotitulaire peut dénoncer la solidarité à tout moment, pour les dettes futures."}
+ ],
+ corrige:`<h4>1. Le compte personnel de Sophie</h4>
+<p><b>Problème :</b> un époux peut-il ouvrir seul un compte, et son conjoint peut-il en obtenir le solde ou la clôture ?</p>
+<p><b>En droit :</b> être marié n'est pas une incapacité. Depuis 1965, chaque époux peut ouvrir seul un compte de dépôt sans le consentement de l'autre (art. 221 C. civ.). Le banquier n'a pas à connaître le régime matrimonial. Il est tenu au secret bancaire envers les tiers, y compris le conjoint du titulaire.</p>
+<p><b>En l'espèce :</b> Sophie a ouvert seule son compte : c'est valable. Karim n'est pas titulaire, il est un tiers au contrat. Sans contrat de mariage, le salaire de Sophie tombe dans la communauté, mais c'est une question entre époux.</p>
+<p><b>Conclusion :</b> la banque doit refuser de communiquer le solde (secret bancaire) et de clôturer le compte : seule Sophie, titulaire, peut le faire.</p>
+<h4>2. Le découvert du compte joint</h4>
+<p><b>Problème :</b> un cotitulaire de compte joint peut-il être tenu de toute la dette créée par l'autre ?</p>
+<p><b>En droit :</b> le compte joint repose sur la solidarité active : chaque cotitulaire le fait fonctionner seul. Si une clause de solidarité passive est stipulée, la banque peut réclamer la totalité du solde débiteur à l'un des cotitulaires de son choix.</p>
+<p><b>En l'espèce :</b> le compte joint comporte une clause de solidarité passive ; la banque peut choisir Sophie.</p>
+<p><b>Conclusion :</b> Sophie doit payer les 4 000 € à la banque. Elle pourra ensuite se retourner contre Karim, responsable du découvert.</p>
+<h4>3. Se protéger pour l'avenir</h4>
+<p><b>En droit :</b> chaque cotitulaire peut dénoncer la solidarité à tout moment, par lettre à la banque. La dénonciation vaut pour l'avenir : les dettes nées avant restent dues.</p>
+<p><b>Conclusion :</b> Sophie doit dénoncer immédiatement la solidarité du compte joint (et peut demander sa clôture). Elle ne sera plus tenue des découverts futurs de Karim, mais reste tenue des 4 000 €.</p>`
+},
+{
+ id:"societe", titre:"GreenBox et le comptable", theme:"Clients : personnes morales", niveau:"Moyen", duree:30,
+ enonce:`<p><b>Situation A.</b> Inès et Hugo créent la SAS GreenBox. Les statuts sont datés et signés, mais la société n'est pas encore immatriculée. Hugo ouvre seul un compte « au nom de GreenBox » sans préciser qu'elle est en formation et obtient une autorisation de découvert de 3 000 €, qu'il utilise. Le projet échoue : GreenBox ne sera jamais immatriculée. La banque réclame les 3 000 €.</p>
+<p><b>Situation B.</b> Le comptable salarié de la SARL Dupuis se présente à la banque de la société et ordonne un virement de 20 000 € vers un fournisseur étranger. Il n'a aucune délégation de pouvoir. La banque exécute. Le gérant conteste.</p>`,
+ questions:["Qui doit rembourser les 3 000 € ?","La banque a-t-elle commis une faute dans la situation B ?"],
+ elements:[
+  {label:"Pas de personnalité morale avant l'immatriculation", pts:2, groups:[["personnalité morale","personnalité juridique"],["immatricul"]], tip:"Pose le principe : une société n'a la personnalité morale qu'à son immatriculation."},
+  {label:"Compte au nom de la société en formation, statuts à l'appui", pts:2, groups:[["en formation"],["statuts"]], tip:"Rappelle la bonne pratique : compte ouvert au nom de la société en formation avec statuts datés et signés."},
+  {label:"Reprise des engagements après immatriculation", pts:2, groups:[["repris","reprise"]], tip:"Les actes passés sont repris par la société une fois immatriculée. Ici, il n'y a jamais eu de reprise."},
+  {label:"Celui qui a agi reste personnellement tenu", pts:3, groups:[["personnellement","soi-disant fondateur","soi disant fondateur","celui qui a agi","ceux qui ont agi","hugo doit","hugo est tenu","hugo devra","hugo rembourse"]], tip:"Sans reprise, c'est la personne qui a contracté avec le banquier (le « soi-disant fondateur ») qui est tenue."},
+  {label:"Vérifier le représentant légal (statuts, Kbis)", pts:2, groups:[["représentant légal","représentant"],["vérifi","contrôl","kbis","statuts"]], tip:"Le banquier doit vérifier que celui qui agit est le représentant légal nommé (statuts, Kbis)."},
+  {label:"Un salarié doit avoir une délégation de pouvoir", pts:3, groups:[["délégation"]], tip:"Un salarié (comptable, DAF) ne peut agir que s'il a une délégation de pouvoir valable."},
+  {label:"Faute et responsabilité de la banque", pts:2, groups:[["responsab","faute"]], tip:"Conclus : en exécutant sans vérifier, la banque commet une faute et engage sa responsabilité."}
+ ],
+ corrige:`<h4>Situation A : les 3 000 €</h4>
+<p><b>Problème :</b> qui est tenu des engagements pris pour une société qui n'a jamais été immatriculée ?</p>
+<p><b>En droit :</b> une société n'acquiert la personnalité morale qu'à son immatriculation. Avant, les associés peuvent ouvrir un compte au nom de la société en formation, en le signalant au banquier et en produisant des statuts datés et signés. Les actes accomplis sont annexés aux statuts et repris par la société après immatriculation. À défaut de reprise, celui qui a agi (le « soi-disant fondateur ») reste personnellement tenu.</p>
+<p><b>En l'espèce :</b> Hugo a agi seul, sans signaler que GreenBox était en formation. La société n'a jamais été immatriculée, il n'y a donc pas eu de reprise.</p>
+<p><b>Conclusion :</b> Hugo doit personnellement rembourser les 3 000 €.</p>
+<h4>Situation B : le virement du comptable</h4>
+<p><b>Problème :</b> la banque engage-t-elle sa responsabilité en exécutant l'ordre d'un salarié sans pouvoir ?</p>
+<p><b>En droit :</b> le banquier doit vérifier que la personne qui fait fonctionner le compte d'une personne morale est un représentant légal nommé (statuts, Kbis, actes annexes). Si ce n'est pas le cas, il faut une délégation de pouvoir valable.</p>
+<p><b>En l'espèce :</b> le comptable n'est pas le gérant et n'a aucune délégation. La banque n'a rien vérifié.</p>
+<p><b>Conclusion :</b> la banque a commis une faute. Elle engage sa responsabilité envers la SARL Dupuis et devra l'indemniser des 20 000 €.</p>`
+},
+{
+ id:"agrement", titre:"FinaPrêt, banque sans agrément", theme:"Agrément et exercice illégal", niveau:"Difficile", duree:45,
+ enonce:`<p>La SAS FinaPrêt, au capital de 50 000 €, propose depuis deux ans sur son application des prêts à des particuliers et des « comptes rémunérés » où les clients déposent leur épargne. Elle n'a jamais demandé d'agrément.</p>
+<p>M. Leroy a emprunté 15 000 € à FinaPrêt. Apprenant l'absence d'agrément, il cesse de rembourser et demande la nullité du prêt. Mme Diaz, qui a déposé 5 000 €, veut récupérer son argent.</p>
+<p>Les dirigeants veulent régulariser la situation et devenir une vraie banque.</p>`,
+ questions:["FinaPrêt réalise-t-elle des opérations de banque ?","M. Leroy peut-il obtenir la nullité de son prêt ? Que peut faire Mme Diaz ?","Que risque FinaPrêt ?","À quelles conditions et selon quelle procédure peut-elle obtenir un agrément de banque ?"],
+ elements:[
+  {label:"Qualification d'établissement de crédit (L511-1 CMF)", pts:2, groups:[["511 1","établissement de crédit"],["fonds remboursables","dépôt","recevoir des fonds","épargne"],["crédit","prêt"]], need:2, tip:"Qualifie : recevoir des fonds remboursables du public ET octroyer des crédits, à titre habituel = activité d'établissement de crédit (L511-1 CMF)."},
+  {label:"Activité habituelle / monopole bancaire", pts:1, groups:[["habituel","monopole","profession"]], tip:"Souligne le caractère habituel (depuis deux ans) et le monopole des établissements agréés."},
+  {label:"Agrément obligatoire (ACPR / BCE)", pts:2, groups:[["agrément"],["acpr","bce"]], tip:"Toute activité d'établissement de crédit exige un agrément délivré par la BCE sur proposition de l'ACPR."},
+  {label:"Ass. plén. 4 mars 2005 : pas de nullité du prêt", pts:4, groups:[["2005","assemblée plénière"],["nullité","annul"],["pas de nullité","n'entraîne pas","n'entraine pas","pas nul","reste valable","valable","doit rembourser","doit continuer"]], need:3, tip:"Arrêt clé : la seule méconnaissance de l'exigence d'agrément n'entraîne pas la nullité des contrats (Ass. plén., 4 mars 2005). M. Leroy doit rembourser."},
+  {label:"Mme Diaz peut récupérer son dépôt", pts:2, groups:[["restitu","rembours","récupér","réclamer"],["diaz","dépôt","déposé","5 000","5000","placement"]], tip:"Le déposant peut réclamer la restitution de ses fonds : le placement fait sans agrément doit être rendu."},
+  {label:"Sanctions : exercice illégal de la profession de banquier", pts:2, groups:[["571 3","pénal","exercice illégal","sanction"]], tip:"Parle de l'exercice illégal de la profession de banquier, sanctionné pénalement (art. L571-3 CMF) et disciplinairement."},
+  {label:"Conditions d'agrément (forme, capital, dirigeants, actionnaires)", pts:3, groups:[["société anonyme","forme juridique","sarl"],["5 millions","capital"],["dirigeant","honorab","compéten"],["actionna"]], need:3, tip:"Liste les 4 conditions : forme juridique adaptée (SA), capital d'au moins 5 M€ (FinaPrêt n'a que 50 000 €), dirigeants honorables et compétents, actionnaires solides."},
+  {label:"Procédure ACPR ⇒ BCE", pts:2, groups:[["acpr"],["bce"],["dossier","instru","propos","transmet","avis"]], need:2, tip:"Décris la procédure : dossier à l'ACPR, qui le transmet avec son avis à la BCE, qui décide (accord, refus ou agrément partiel)."}
+ ],
+ corrige:`<h4>1. La qualification de l'activité</h4>
+<p><b>En droit :</b> les établissements de crédit sont les entreprises dont l'activité consiste, pour leur propre compte et à titre de profession habituelle, à recevoir des fonds remboursables du public et à octroyer des crédits (art. L511-1 CMF). Ces opérations sont réservées aux établissements agréés.</p>
+<p><b>En l'espèce :</b> depuis deux ans, FinaPrêt prête à des particuliers et reçoit leur épargne. L'activité est habituelle.</p>
+<p><b>Conclusion :</b> FinaPrêt réalise des opérations de banque sans agrément : c'est un exercice illégal de la profession de banquier.</p>
+<h4>2. Le sort des contrats</h4>
+<p><b>Problème :</b> le défaut d'agrément du prêteur entraîne-t-il la nullité du prêt ?</p>
+<p><b>En droit :</b> dès 1982, la 1re chambre civile juge que l'exercice illégal n'affecte pas la validité du prêt. L'Assemblée plénière l'a confirmé le 4 mars 2005 : la seule méconnaissance par un établissement de crédit de l'exigence d'agrément n'est pas de nature à entraîner la nullité des contrats qu'il a conclus.</p>
+<p><b>En l'espèce :</b> M. Leroy invoque uniquement l'absence d'agrément.</p>
+<p><b>Conclusion :</b> il ne peut pas obtenir la nullité ; il doit continuer à rembourser. Mme Diaz, elle, peut réclamer la restitution de ses 5 000 € : un placement reçu sans agrément doit être rendu.</p>
+<h4>3. Les risques pour FinaPrêt</h4>
+<p>Sanctions pénales pour exercice illégal de la profession de banquier (art. L571-3 CMF) et sanctions de l'ACPR. Selon la chambre criminelle, un client ne peut pas se constituer partie civile sur ce seul fondement.</p>
+<h4>4. Obtenir l'agrément</h4>
+<p><b>Conditions :</b> forme juridique adaptée (société commerciale, idéalement une SA) ; moyens techniques et financiers, dont un capital d'au moins 5 millions d'euros et un contrôle interne ; au moins deux dirigeants honorables et compétents ; actionnaires capables de soutenir la banque.</p>
+<p><b>En l'espèce :</b> avec 50 000 € de capital et une forme de SAS, FinaPrêt devra augmenter fortement son capital et revoir sa structure.</p>
+<p><b>Procédure :</b> dossier déposé à l'ACPR, qui l'instruit et le transmet avec son avis à la BCE. La BCE accorde, refuse ou accorde partiellement l'agrément. Pour être une « banque », il faut l'agrément le plus large (L511-9 CMF), valable ensuite dans toute l'UE (passeport européen).</p>`
+},
+{
+ id:"ouverture", titre:"Le refus d'ouverture de Yanis", theme:"Ouverture du compte, CG et CT", niveau:"Facile", duree:30,
+ enonce:`<p>Yanis, 24 ans, sans emploi, s'est vu refuser l'ouverture d'un compte par deux banques. Il ne sait pas comment toucher ses allocations.</p>
+<p>La Banque Azur accepte finalement de lui ouvrir un compte. On lui remet uniquement une grille de tarifs, sans autre document.</p>
+<p>Un an plus tard, la banque lui écrit : « À compter du 1er du mois prochain, dans trois semaines, les frais de tenue de compte passent de 2 € à 5 € par mois. » Yanis ne répond pas. Deux mois plus tard, il conteste les nouveaux frais.</p>`,
+ questions:["Quels recours avait Yanis face aux refus ?","La Banque Azur a-t-elle respecté ses obligations à l'ouverture ?","Yanis peut-il contester la hausse des frais ?"],
+ elements:[
+  {label:"Principe de liberté contractuelle (la banque peut refuser)", pts:1, groups:[["liberté","intuitu personae","peut refuser","libre"]], tip:"Commence par le principe : le contrat de compte est conclu intuitu personae, la banque est libre de refuser."},
+  {label:"Limite : le droit au compte (L312-1 CMF)", pts:3, groups:[["droit au compte"],["312 1","banque de france"]], tip:"Le droit au compte (art. L312-1 CMF) limite cette liberté, au nom de l'inclusion sociale."},
+  {label:"Procédure : la Banque de France désigne un établissement", pts:2, groups:[["désign"],["banque de france"]], tip:"Avec l'attestation de refus, Yanis saisit la Banque de France, qui désigne un établissement obligé d'ouvrir le compte."},
+  {label:"Services bancaires de base gratuits", pts:2, groups:[["services bancaires de base","gratuit"]], tip:"Le compte ouvert au titre du droit au compte comporte des services bancaires de base gratuits."},
+  {label:"CG et CT remises avant l'ouverture", pts:3, groups:[["conditions générales"],["conditions tarifaires","tarif"]], tip:"Distingue CG (fonctionnement du compte) et CT (prix) : les deux doivent être remises avant l'ouverture. Ici, il manque les CG."},
+  {label:"Modification : projet communiqué 2 mois avant", pts:3, groups:[["2 mois","deux mois"]], tip:"Toute modification doit être communiquée au moins 2 mois avant son entrée en vigueur."},
+  {label:"Approbation tacite", pts:2, groups:[["approbation tacite","approbation implicite","acceptation tacite","silence","tacite"]], tip:"Le mécanisme est celui de l'approbation tacite : sans refus du client, la modification est acquise… si le délai est respecté."},
+  {label:"Application : 3 semaines < 2 mois ⇒ hausse inopposable", pts:2, groups:[["3 semaines","trois semaines","insuffisant","inopposable","pas opposable","non opposable","pas respecté","non respecté"]], tip:"Tranche : avec seulement 3 semaines, le délai n'est pas respecté, la hausse n'est pas opposable à Yanis."}
+ ],
+ corrige:`<h4>1. Les refus d'ouverture</h4>
+<p><b>Problème :</b> une personne à qui on refuse l'ouverture d'un compte a-t-elle un recours ?</p>
+<p><b>En droit :</b> le contrat de compte est conclu intuitu personae : le client choisit sa banque et la banque est libre de refuser. Cette liberté est limitée par le droit au compte (art. L312-1 CMF), justifié par l'inclusion sociale. La personne refusée saisit la Banque de France avec l'attestation de refus ; celle-ci désigne un établissement, qui doit ouvrir un compte avec les services bancaires de base, gratuits.</p>
+<p><b>En l'espèce :</b> Yanis a besoin d'un compte pour toucher ses allocations et a essuyé deux refus.</p>
+<p><b>Conclusion :</b> il pouvait saisir la Banque de France pour faire désigner une banque.</p>
+<h4>2. Les obligations à l'ouverture</h4>
+<p><b>En droit :</b> le banquier doit remettre avant l'ouverture les conditions générales (règles de fonctionnement du compte) et les conditions tarifaires (prix des services), et les faire signer. L'ACPR peut sanctionner un manque de clarté.</p>
+<p><b>En l'espèce :</b> Yanis n'a reçu que les tarifs, pas les conditions générales.</p>
+<p><b>Conclusion :</b> la Banque Azur a manqué à son obligation d'information.</p>
+<h4>3. La hausse des frais</h4>
+<p><b>Problème :</b> une banque peut-elle modifier unilatéralement ses tarifs, et à quelles conditions ?</p>
+<p><b>En droit :</b> la modification unilatérale est admise (Ass. plén. 1995 selon le cours). Mais le projet doit être communiqué au client au moins deux mois avant son application ; sans refus du client, il y a approbation tacite.</p>
+<p><b>En l'espèce :</b> la banque n'a prévenu Yanis que trois semaines avant. Le délai de deux mois n'est pas respecté.</p>
+<p><b>Conclusion :</b> le silence de Yanis ne vaut pas acceptation : la hausse ne lui est pas opposable et il peut obtenir le remboursement des frais supplémentaires.</p>`
+},
+{
+ id:"devoirs", titre:"Les 80 000 € de M. Garnier", theme:"Devoirs du banquier", niveau:"Difficile", duree:45,
+ enonce:`<p>M. Garnier, retraité aux revenus modestes, client depuis dix ans, dépose 80 000 € en espèces et demande le virement immédiat de cette somme vers un compte à Chypre. Il refuse d'expliquer l'origine des fonds. Le conseiller hésite : « Ce n'est pas à moi de me mêler de ses affaires. »</p>
+<p>Le lendemain, la sœur de M. Garnier appelle pour connaître le solde de son frère. Puis un commissaire de justice, muni d'un titre exécutoire contre M. Garnier, demande des informations sur ses comptes.</p>
+<p>Enfin, M. Garnier reproche à la banque d'avoir payé un chèque tiré sur son compte alors qu'il ne portait aucune signature.</p>`,
+ questions:["Que doit faire la banque face au dépôt et au virement ? Doit-elle prévenir M. Garnier ?","Peut-elle renseigner la sœur ? Le commissaire de justice ?","La banque est-elle responsable pour le chèque ?"],
+ elements:[
+  {label:"Principe de non-ingérence", pts:2, groups:[["non ingérence","non immixtion","s'immiscer","neutr"]], tip:"Commence par le principe : le banquier ne s'immisce pas dans les affaires de son client (non-ingérence)."},
+  {label:"Limite : devoir de vigilance LCB-FT", pts:2, groups:[["vigilance"],["blanchiment","lcb"]], tip:"Le devoir de vigilance (lutte contre le blanchiment et le financement du terrorisme) limite la non-ingérence."},
+  {label:"Déclaration de soupçon à TRACFIN", pts:3, groups:[["tracfin"],["déclar","soupçon"]], tip:"Opération inhabituelle et sans justification : la banque doit faire une déclaration de soupçon à TRACFIN."},
+  {label:"Sans informer le client", pts:2, groups:[["sans informer","sans l'informer","ne pas informer","pas informer","ne doit pas prévenir","sans prévenir","sans avertir","ne pas avertir","ne doit pas l'informer","ne doit pas informer","pas le prévenir"]], tip:"Point clé : la déclaration se fait SANS informer le client."},
+  {label:"Suspendre l'opération", pts:1, groups:[["suspend","abstenir","ne pas exécuter","bloqu","pas exécuter"]], tip:"La banque s'abstient de réaliser l'opération (le virement)."},
+  {label:"Secret bancaire opposable à la sœur", pts:3, groups:[["secret"],["sœur","soeur","tiers","famille"]], tip:"La sœur est un tiers : secret bancaire."},
+  {label:"Exception : le commissaire de justice", pts:2, groups:[["commissaire de justice","huissier"],["exception","pas opposable","inopposable","doit répondre","peut répondre","levé","lever","doit lui","doit communiquer"]], tip:"Le secret n'est pas opposable au commissaire de justice qui agit avec un titre exécutoire."},
+  {label:"Anomalie apparente ⇒ responsabilité", pts:3, groups:[["anomalie"],["apparente","évidente","grossière","visible"]], tip:"L'absence de signature est une anomalie apparente que la banque devait déceler : elle engage sa responsabilité."}
+ ],
+ corrige:`<h4>1. Le dépôt et le virement</h4>
+<p><b>Problème :</b> le devoir de non-ingérence empêche-t-il la banque de réagir face à une opération suspecte ?</p>
+<p><b>En droit :</b> le banquier est tenu d'un devoir de non-ingérence (jurisprudence de 1930 selon le cours) : il ne s'immisce pas dans les affaires de son client. Mais ce devoir est limité par le devoir de vigilance issu de la réglementation LCB-FT (directives depuis 1991). En cas de doute, le banquier doit déclarer l'opération à TRACFIN, sans en informer le client, et s'abstenir de l'exécuter. Il ne risque rien si l'opération se révèle saine ; s'il omet de déclarer, l'ACPR le sanctionne.</p>
+<p><b>En l'espèce :</b> 80 000 € en espèces déposés par un retraité modeste, virés aussitôt vers Chypre, sans explication sur l'origine des fonds : l'opération est inhabituelle et suspecte. Le raisonnement du conseiller est erroné.</p>
+<p><b>Conclusion :</b> la banque doit suspendre le virement et faire une déclaration de soupçon à TRACFIN, sans prévenir M. Garnier.</p>
+<h4>2. Les demandes d'information</h4>
+<p><b>En droit :</b> le banquier est tenu au secret sur les informations confidentielles de son client. Le secret ne joue pas envers certaines autorités : juge pénal, fisc, douanes, commissaire de justice, notaire, URSSAF, commissaires aux comptes.</p>
+<p><b>En l'espèce :</b> la sœur est un tiers ; le commissaire de justice agit avec un titre exécutoire.</p>
+<p><b>Conclusion :</b> la banque refuse de renseigner la sœur, mais doit répondre au commissaire de justice.</p>
+<h4>3. Le chèque non signé</h4>
+<p><b>En droit :</b> la non-ingérence n'exonère pas le banquier : il doit déceler les anomalies apparentes. Il n'est responsable que si l'anomalie était évidente.</p>
+<p><b>En l'espèce :</b> un chèque sans signature présente une anomalie apparente.</p>
+<p><b>Conclusion :</b> la banque a commis une faute en le payant ; elle doit recréditer M. Garnier.</p>`
+},
+{
+ id:"remuneration", titre:"Les agios de Mme Petit", theme:"Fonctionnement et rémunération du compte", niveau:"Moyen", duree:40,
+ enonce:`<p>Mme Petit est cliente de la Banque Ouest. Sa convention de compte ne mentionne aucun taux pour le découvert, et ses relevés non plus. Pourtant, depuis deux ans, la banque prélève des intérêts débiteurs à 16 %, calculés sur une année de 360 jours.</p>
+<p>Elle remarque aussi que ses dépôts d'espèces ne sont crédités que trois jours après le dépôt.</p>
+<p>En relisant ses relevés, elle découvre un prélèvement de 450 € datant de trois mois, qu'elle n'a jamais autorisé, et un autre de 300 € datant de deux ans. Elle n'avait jamais contesté ses relevés.</p>`,
+ questions:["La banque pouvait-elle prélever ces intérêts ?","Le délai de crédit des dépôts d'espèces est-il licite ?","Mme Petit peut-elle encore contester les deux prélèvements ?"],
+ elements:[
+  {label:"Découvert = crédit, seul cas d'intérêts débiteurs", pts:1, groups:[["découvert","débiteur"],["crédit"]], tip:"Rappelle qu'un compte débiteur est juridiquement un crédit : c'est seulement alors que la banque peut percevoir des intérêts débiteurs."},
+  {label:"Condition 1 : stipulation écrite", pts:3, groups:[["écrit","stipul","prévu dans la convention","convention de compte","conditions générales"]], tip:"Le solde débiteur ne produit pas d'intérêts de plein droit : il faut une stipulation écrite."},
+  {label:"Condition 2 : taux déterminable ; sinon restitution / taux légal", pts:3, groups:[["taux"],["restitu","rembours","taux légal"]], tip:"Sans taux mentionné nulle part, la banque doit restituer les intérêts perçus (taux légal si le taux n'est pas clair)."},
+  {label:"TEG", pts:1, groups:[["teg","taux effectif global"]], tip:"Mentionne le taux effectif global, qui doit être clairement indiqué."},
+  {label:"Année lombarde (360 j) interdite", pts:2, groups:[["lombarde","360","365"]], tip:"Le calcul sur 360 jours (année lombarde) est condamné : il faut 365 ou 366 jours."},
+  {label:"Dates de valeur sur dépôts d'espèces (Cass. com. 1993)", pts:2, groups:[["date de valeur","dates de valeur"],["1993","interdit","sanction","illicite","censur"]], tip:"L'usage des dates de valeur sur dépôts d'espèces a été censuré par la Cour de cassation (6 avril 1993)."},
+  {label:"Absence de protestation = présomption simple", pts:2, groups:[["présomption","approbation"],["simple","renvers","preuve contraire","n'empêche pas","pas une certitude","peut contester","peut encore"]], tip:"L'absence de protestation ne vaut que présomption simple d'approbation : on peut la renverser."},
+  {label:"Délai de 13 mois (art. L133-24 CMF)", pts:3, groups:[["13 mois","treize mois"]], tip:"Opération non autorisée : 13 mois pour contester ; pendant ce délai, c'est à la banque de prouver."},
+  {label:"Au-delà : preuve à la charge de la cliente", pts:1, groups:[["5 ans","cinq ans","charge de la preuve","prouver","apporter la preuve"]], tip:"Pour le prélèvement de deux ans, Mme Petit devra prouver l'irrégularité (selon le cours, jusqu'à 5 ans)."}
+ ],
+ corrige:`<h4>1. Les intérêts débiteurs</h4>
+<p><b>Problème :</b> une banque peut-elle prélever des intérêts débiteurs sans taux écrit et en calculant sur 360 jours ?</p>
+<p><b>En droit :</b> un compte débiteur traduit un crédit, qui peut produire des intérêts débiteurs à deux conditions cumulatives : une stipulation écrite dans la convention de compte (le solde débiteur ne produit pas d'intérêts de plein droit) et un taux conventionnel déterminable, au besoin porté sur les relevés. Si le taux n'est mentionné nulle part, la banque doit restituer les intérêts perçus ; s'il n'est pas clair, le taux légal s'applique. Le TEG doit être indiqué, et le calcul se fait sur 365 jours : l'année lombarde a été condamnée en 2013.</p>
+<p><b>En l'espèce :</b> aucun taux dans la convention ni sur les relevés, et un calcul sur 360 jours.</p>
+<p><b>Conclusion :</b> les prélèvements sont irréguliers. Mme Petit peut obtenir la restitution des intérêts perçus.</p>
+<h4>2. Les dates de valeur</h4>
+<p><b>En droit :</b> la Cour de cassation (Cass. com., 6 avril 1993) a censuré l'usage des dates de valeur sur les dépôts d'espèces : l'argent déposé doit être pris en compte le jour même.</p>
+<p><b>Conclusion :</b> le décalage de trois jours est illicite ; Mme Petit peut réclamer les intérêts qu'il a générés.</p>
+<h4>3. Les prélèvements contestés</h4>
+<p><b>En droit :</b> le défaut de protestation contre un relevé vaut présomption d'approbation, mais simple : la preuve contraire est possible. Le client dispose de 13 mois pour contester une opération de paiement non autorisée (art. L133-24 CMF) ; pendant ce délai, c'est à la banque de prouver que l'opération était autorisée. Au-delà, selon le cours, le client peut encore agir (jusqu'à 5 ans) mais doit lui-même prouver l'irrégularité.</p>
+<p><b>En l'espèce :</b> le prélèvement de 450 € a trois mois ; celui de 300 € a deux ans.</p>
+<p><b>Conclusion :</b> pour les 450 €, la banque devra prouver l'autorisation, sinon rembourser. Pour les 300 €, le délai de 13 mois est dépassé : Mme Petit devra prouver elle-même l'irrégularité.</p>`
+},
+{
+ id:"saisie", titre:"La saisie des comptes de M. Lambert", theme:"Saisie et indépendance des comptes", niveau:"Difficile", duree:40,
+ enonce:`<p>M. Lambert doit 6 000 € de loyers à son ancien bailleur, qui a obtenu un jugement de condamnation.</p>
+<p>À la Banque Est, M. Lambert a : un compte courant créditeur de 2 500 € (dont 600 € de RSA versés la veille), un livret A de 4 000 €, et un compte professionnel débiteur de 1 200 €. Aucune convention de compensation ou de fusion n'a été signée.</p>
+<p>Le commissaire de justice du bailleur pratique une saisie-attribution. La banque veut d'abord compenser le compte professionnel débiteur avec le livret A. La veille de la saisie, M. Lambert avait remis un chèque de 300 € à l'encaissement.</p>`,
+ questions:["Le bailleur peut-il faire saisir les comptes, et comment ?","Quelles sommes peuvent être saisies ?","La banque peut-elle compenser le compte débiteur avec le livret A ?","Quel est le sort du chèque remis la veille ?"],
+ elements:[
+  {label:"Titre exécutoire nécessaire", pts:3, groups:[["titre exécutoire","jugement"]], tip:"Pas de saisie-attribution sans titre exécutoire : ici, le jugement de condamnation."},
+  {label:"Saisie-attribution : le solde est attribué au créancier", pts:1, groups:[["saisie attribution"],["attribu","créancier"]], tip:"Explique le mécanisme : la saisie-attribution porte sur le solde créditeur, attribué au créancier."},
+  {label:"On saisit le solde créditeur (provisoire)", pts:2, groups:[["solde"],["créditeur","provisoire"]], tip:"On saisit le solde créditeur : provisoire si le compte fonctionne, définitif s'il est clôturé."},
+  {label:"Sommes insaisissables : RSA, solde bancaire insaisissable", pts:3, groups:[["insaisissable"],["rsa","minimum","subsistance","solde bancaire insaisissable"]], tip:"Le RSA est insaisissable et la banque doit laisser un minimum vital (solde bancaire insaisissable)."},
+  {label:"Principe d'indépendance des comptes", pts:3, groups:[["indépendance"]], tip:"Chaque compte est un contrat distinct : le solde débiteur du compte pro ne se compense pas automatiquement."},
+  {label:"Pas de compensation sans convention écrite", pts:3, groups:[["compensation"],["convention","stipulation","écrit","aucune","impossible","pas de"]], tip:"La compensation n'est possible que par convention écrite, absente ici (et une saisie paralyse la compensation)."},
+  {label:"Opérations en cours : 15 jours", pts:2, groups:[["15 jours","quinze jours","opérations en cours","régularis"]], tip:"Les opérations engagées avant la saisie (le chèque) sont régularisées dans un délai de 15 jours."}
+ ],
+ corrige:`<h4>1. Le droit de saisir</h4>
+<p><b>Problème :</b> à quelles conditions un créancier peut-il saisir les comptes bancaires de son débiteur ?</p>
+<p><b>En droit :</b> la saisie d'un compte suppose un titre exécutoire. La saisie-attribution porte sur le solde créditeur du compte (provisoire s'il fonctionne), qui est attribué au créancier.</p>
+<p><b>En l'espèce :</b> le bailleur a un jugement de condamnation : c'est un titre exécutoire.</p>
+<p><b>Conclusion :</b> il peut faire pratiquer une saisie-attribution par un commissaire de justice, qui peut obtenir la liste des comptes de M. Lambert auprès de l'administration fiscale.</p>
+<h4>2. Les sommes saisissables</h4>
+<p><b>En droit :</b> la saisie peut frapper tout compte, mais certaines sommes sont insaisissables (RSA, certaines allocations), et la banque doit laisser un minimum vital (solde bancaire insaisissable).</p>
+<p><b>En l'espèce :</b> sur le compte courant (2 500 €), les 600 € de RSA sont insaisissables ; le livret A (4 000 €) est saisissable, sous réserve du minimum vital.</p>
+<p><b>Conclusion :</b> environ 5 900 € sont saisissables (1 900 € + 4 000 €), moins le solde bancaire insaisissable.</p>
+<h4>3. La compensation voulue par la banque</h4>
+<p><b>Problème :</b> la banque peut-elle compenser les soldes de comptes distincts d'un même client ?</p>
+<p><b>En droit :</b> en vertu du principe d'indépendance des comptes, chaque compte est un contrat distinct ; une compensation entre comptes n'est possible que si une convention écrite le prévoit. Et même dans ce cas, une saisie paralyse la compensation.</p>
+<p><b>En l'espèce :</b> aucune convention de compensation ou de fusion n'a été signée.</p>
+<p><b>Conclusion :</b> la banque ne peut pas compenser le compte professionnel débiteur avec le livret A au détriment du bailleur.</p>
+<h4>4. Le chèque remis la veille</h4>
+<p><b>En droit :</b> les opérations engagées avant la saisie sont régularisées dans un délai de 15 jours ; elles peuvent augmenter ou diminuer le solde saisi.</p>
+<p><b>Conclusion :</b> si le chèque de 300 € est encaissé, il augmente la somme saisie ; s'il est rejeté, il ne compte pas.</p>`
+},
+{
+ id:"cloture", titre:"La clôture brutale de M. Morel", theme:"Clôture du compte", niveau:"Moyen", duree:35,
+ enonce:`<p>Le 1er mars, la Banque Sud écrit à M. Morel : « Suite au rejet d'un de vos chèques, votre compte sera clôturé le 15 mars. »</p>
+<p>Le 10 mars, M. Morel avait remis un chèque de 200 € à son plombier, qui le présente le 20 mars. À cette date, le compte présentait un solde créditeur de 500 €.</p>
+<p>Le second compte de M. Morel, clôturé en même temps, affiche un solde débiteur de 800 €. La banque y applique le taux conventionnel de 18 % prévu dans ses conditions tarifaires.</p>
+<p>De son côté, Mme Morel veut clôturer immédiatement son propre compte, mais sa banque lui impose un préavis de trois mois.</p>`,
+ questions:["La clôture décidée par la Banque Sud est-elle régulière ?","Le chèque du plombier doit-il être payé ?","Quel taux s'applique au solde débiteur de 800 € ?","Mme Morel doit-elle respecter le préavis de trois mois ?"],
+ elements:[
+  {label:"La banque peut mettre fin au contrat", pts:1, groups:[["durée indéterminée","résili","mettre fin","peut clôturer","liberté","rompre"]], tip:"Le compte est un contrat à durée indéterminée : la banque peut y mettre fin, mais en respectant un préavis."},
+  {label:"Préavis d'au moins 2 mois pour la banque", pts:4, groups:[["2 mois","deux mois"]], tip:"Règle clé : la banque doit respecter un préavis d'au moins 2 mois (ici 14 jours seulement)."},
+  {label:"Notification au client", pts:1, groups:[["notifi","écrit","informer","lettre"]], tip:"La clôture doit être notifiée au client."},
+  {label:"Un simple incident ne justifie pas la clôture immédiate", pts:1, groups:[["simple incident","un incident","ne suffit pas","n'entraîne pas","n'entraine pas","simple défaut"]], tip:"Le cours le dit : un simple défaut sur un compte n'entraîne pas la clôture."},
+  {label:"Chèque émis avant la clôture payé si provision suffisante", pts:3, groups:[["chèque"],["avant la clôture","émis avant","antérieur","avant le 15"],["provision","solde suffisant","honor","payé","payer"]], need:3, tip:"Les chèques émis avant la clôture doivent être honorés si le solde est suffisant."},
+  {label:"Client : clôture à tout moment, préavis 30 jours max", pts:3, groups:[["30 jours","trente jours","à tout moment"]], tip:"Le client peut clôturer à tout moment ; le préavis ne peut pas dépasser 30 jours."},
+  {label:"Solde définitif exigible", pts:2, groups:[["solde définitif","exigible","liquidation"]], tip:"La clôture entraîne la liquidation du compte : le solde devient définitif et exigible."},
+  {label:"Taux conventionnel s'il est prévu, sinon taux légal", pts:2, groups:[["taux conventionnel"],["taux légal","prévu","conditions tarifaires","conditions générales"]], tip:"Sur le solde débiteur définitif, le taux conventionnel s'applique s'il figure dans les CG ou CT ; sinon, le taux légal."},
+  {label:"Restitution des moyens de paiement", pts:1, groups:[["restitu"],["chéquier","carte","formule"]], tip:"N'oublie pas : le client restitue chéquiers et cartes."}
+ ],
+ corrige:`<h4>1. La clôture par la banque</h4>
+<p><b>Problème :</b> une banque peut-elle clôturer un compte de particulier en 14 jours à la suite d'un incident ?</p>
+<p><b>En droit :</b> la banque peut mettre fin au contrat de compte, mais elle doit le notifier au client et respecter un préavis d'au moins deux mois. Un simple incident n'entraîne pas la clôture.</p>
+<p><b>En l'espèce :</b> la banque n'a laissé que 14 jours (1er au 15 mars) et invoque un seul rejet de chèque.</p>
+<p><b>Conclusion :</b> la clôture est irrégulière. M. Morel peut exiger le respect du préavis et engager la responsabilité de la banque pour le préjudice subi.</p>
+<h4>2. Le chèque du plombier</h4>
+<p><b>En droit :</b> la clôture liquide le compte : plus d'opération nouvelle, restitution des chéquiers et cartes. Mais les chèques émis avant la clôture doivent être payés si la provision est suffisante.</p>
+<p><b>En l'espèce :</b> le chèque a été émis le 10 mars, avant la clôture annoncée ; le solde de 500 € couvre les 200 €.</p>
+<p><b>Conclusion :</b> la banque doit payer le chèque.</p>
+<h4>3. Le solde débiteur de 800 €</h4>
+<p><b>En droit :</b> à la clôture, le solde devient définitif et exigible. Selon la chambre commerciale de la Cour de cassation, le taux conventionnel continue de s'appliquer s'il est mentionné dans les CG ou CT ; à défaut, c'est le taux légal.</p>
+<p><b>Conclusion :</b> le taux de 18 % figure dans les conditions tarifaires : il peut s'appliquer.</p>
+<h4>4. Le compte de Mme Morel</h4>
+<p><b>En droit :</b> le client personne physique peut clôturer son compte à tout moment, avec un préavis de 30 jours au maximum.</p>
+<p><b>Conclusion :</b> le préavis de trois mois est illicite ; Mme Morel peut clôturer avec un préavis de 30 jours au plus.</p>`
+},
+{
+ id:"credit", titre:"Le crédit de trop de Julie", theme:"Devoir d'information et de mise en garde", niveau:"Moyen", duree:30,
+ enonce:`<p>Julie, 23 ans, caissière à mi-temps (900 € par mois), obtient de la Banque Centre un crédit de 25 000 € pour acheter une voiture, remboursable 520 € par mois. Le conseiller ne lui a posé aucune question sur ses revenus et ne lui a fait aucune remarque.</p>
+<p>Six mois plus tard, Julie ne peut plus payer. Elle reproche à la banque de lui avoir accordé ce crédit.</p>
+<p>La même banque a prêté 200 000 € à la SARL Bâti, dont le gérant, ancien directeur financier, a négocié seul toutes les conditions. La SARL fait faillite et son gérant reproche lui aussi à la banque de ne pas l'avoir mis en garde.</p>`,
+ questions:["La banque a-t-elle manqué à ses devoirs envers Julie ?","Le gérant de la SARL Bâti peut-il invoquer le même manquement ?"],
+ elements:[
+  {label:"Devoir d'information (asymétrie)", pts:2, groups:[["information","informer"]], tip:"Pose le devoir d'information, fondé sur l'asymétrie d'information entre banque et client."},
+  {label:"Devoir de mise en garde", pts:3, groups:[["mise en garde","mettre en garde"]], tip:"Nomme précisément le devoir de mise en garde, propre au prêteur."},
+  {label:"Emprunteur non averti", pts:3, groups:[["non averti","profane"]], tip:"Qualifie Julie d'emprunteuse non avertie : c'est la condition du devoir de mise en garde."},
+  {label:"Risque d'endettement excessif / capacités financières", pts:3, groups:[["endettement excessif","capacité","taux d'endettement","surendett","charges","revenus"]], tip:"Mets les chiffres en avant : 520 € de mensualité pour 900 € de revenus, soit plus de 57 % d'endettement."},
+  {label:"Cass. ch. mixte, 29 juin 2007", pts:2, groups:[["2007","chambre mixte","ch mixte"]], tip:"Cite l'arrêt de la chambre mixte du 29 juin 2007 qui consacre ce devoir."},
+  {label:"Responsabilité : perte de chance, dommages-intérêts", pts:2, groups:[["responsab"],["perte de chance","dommages","indemn"]], tip:"Sanction : responsabilité de la banque, indemnisation de la perte de chance de ne pas contracter."},
+  {label:"Emprunteur averti : pas de devoir de mise en garde", pts:3, groups:[["averti"],["pas de devoir","n'est pas tenu","pas tenu","pas oblig","aucun devoir","dispens","ne peut pas invoquer","ne peut pas reprocher"]], tip:"Le gérant expérimenté est un emprunteur averti : la banque n'était pas tenue de le mettre en garde."}
+ ],
+ corrige:`<h4>1. Julie</h4>
+<p><b>Problème :</b> la banque qui accorde un crédit disproportionné à un emprunteur non averti engage-t-elle sa responsabilité ?</p>
+<p><b>En droit :</b> il existe une asymétrie d'information entre la banque et son client ; le devoir d'information est renforcé pour un particulier. En matière de crédit, la jurisprudence impose au prêteur un devoir de mise en garde envers l'emprunteur non averti, au regard de ses capacités financières et du risque d'endettement excessif (Cass. ch. mixte, 29 juin 2007). Ce devoir n'existe pas dans le CMF : il est d'origine jurisprudentielle.</p>
+<p><b>En l'espèce :</b> Julie, 23 ans, caissière à mi-temps, est une emprunteuse non avertie. La mensualité (520 €) représente plus de 57 % de ses revenus (900 €). Le conseiller ne s'est pas renseigné et ne l'a pas mise en garde.</p>
+<p><b>Conclusion :</b> la banque a manqué à son devoir de mise en garde. Elle engage sa responsabilité ; Julie peut obtenir des dommages-intérêts au titre de la perte de chance de ne pas contracter.</p>
+<h4>2. La SARL Bâti</h4>
+<p><b>En droit :</b> le devoir de mise en garde ne bénéficie qu'à l'emprunteur non averti. Envers une entreprise, le devoir d'information est simple.</p>
+<p><b>En l'espèce :</b> le gérant, ancien directeur financier, a négocié seul : il est averti.</p>
+<p><b>Conclusion :</b> la banque n'était pas tenue de le mettre en garde ; son reproche n'est pas fondé (sauf si la banque détenait des informations qu'il ignorait).</p>`
+}
+];
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+ {q:"Quelle loi est le texte fondateur du droit bancaire moderne ?", o:["Loi du 2 décembre 1945","Loi du 24 janvier 1984","Loi MURCEF de 2001","Loi Lagarde de 2010"], a:1, e:"La loi bancaire du 24 janvier 1984 organise l'activité, le contrôle et l'accès à l'activité bancaire. À connaître impérativement."},
+ {q:"Que dit l'article L110-1 du Code de commerce ?", o:["Il définit l'établissement de crédit","Il répute actes de commerce les opérations de banque","Il crée l'ACPR","Il fixe le capital minimum des banques"], a:1, e:"Il répute actes de commerce toute opération de change, banque, courtage, de monnaie électronique et tout service de paiement."},
+ {q:"Qui accorde aujourd'hui l'agrément d'un établissement de crédit en France ?", o:["La Banque de France seule","L'AMF","La BCE, sur proposition de l'ACPR","Le ministère de l'Économie"], a:2, e:"Le dossier est instruit par l'ACPR puis transmis à la BCE, qui décide."},
+ {q:"À partir de quel âge un mineur peut-il retirer seul sur son livret A ?", o:["14 ans, sans condition","16 ans, sauf opposition du représentant légal","16 ans, avec l'accord écrit des deux parents","18 ans seulement"], a:1, e:"Dès 16 ans, sauf opposition de son représentant légal. L'ouverture seule est possible avant."},
+ {q:"Sous curatelle, un acte de disposition exige…", o:["L'autorisation du juge à chaque fois","L'assistance du curateur","Rien : le majeur agit seul","La représentation par un tuteur"], a:1, e:"Curatelle = assistance du curateur pour les actes de disposition ; actes d'administration seul."},
+ {q:"Le compte joint repose sur…", o:["La solidarité active","L'unanimité des cotitulaires","La représentation mutuelle","La compensation automatique"], a:0, e:"Chacun fait fonctionner le compte seul. La solidarité passive, elle, suppose une clause."},
+ {q:"Selon l'Ass. plén. du 4 mars 2005, un prêt consenti par un établissement non agréé est…", o:["Nul de plein droit","Valable : le défaut d'agrément n'entraîne pas la nullité","Annulable à la demande de l'emprunteur","Transformé en prêt sans intérêt"], a:1, e:"La seule méconnaissance de l'exigence d'agrément n'entraîne pas la nullité des contrats."},
+ {q:"Combien de temps avant son application une modification des conditions doit-elle être communiquée ?", o:["15 jours","1 mois","2 mois","6 mois"], a:2, e:"Au moins 2 mois avant ; sans refus du client, approbation tacite."},
+ {q:"Délai pour contester une opération de paiement non autorisée ?", o:["30 jours","6 mois","13 mois","5 ans"], a:2, e:"13 mois (art. L133-24 CMF). Pendant ce délai, la banque doit prouver."},
+ {q:"Face à une opération suspecte de blanchiment, le banquier…", o:["Prévient le client et lui demande des explications","Déclare à TRACFIN sans informer le client","Clôture immédiatement le compte","N'a rien à faire : principe de non-ingérence"], a:1, e:"Déclaration de soupçon à TRACFIN, sans informer le client, en s'abstenant d'exécuter l'opération."},
+ {q:"Le ratio Cooke impose des fonds propres d'au moins…", o:["3 %","5 %","8 %","10 %"], a:2, e:"8 % des crédits distribués (Bâle I, 1988)."},
+ {q:"Le Comité de Bâle a été créé en 1974 après…", o:["La faillite de Lehman Brothers","La faillite de la banque Herstatt","Le krach de 1929","La crise grecque"], a:1, e:"Faillite de Herstatt (1974), dans le contexte du choc pétrolier de 1973."},
+ {q:"Préavis minimum que doit respecter la banque pour clôturer le compte d'un particulier ?", o:["8 jours","30 jours","2 mois","1 an"], a:2, e:"Au moins 2 mois. Le client, lui, peut clôturer à tout moment (préavis de 30 jours maximum)."},
+ {q:"Quelle exception au principe d'indépendance des comptes ?", o:["La saisie-attribution","La convention de compensation","Le droit au compte","Le compte indivis"], a:1, e:"La convention de compensation et la convention de fusion (unité de compte), par écrit."},
+ {q:"L'« année lombarde », c'est…", o:["Un calcul d'intérêts sur 360 jours, condamné","Le calendrier fiscal italien","Une date de valeur de 3 jours","Le délai de prescription bancaire"], a:0, e:"Calcul sur 360 jours ; les intérêts doivent être calculés sur 365 ou 366 jours."},
+ {q:"Le secret bancaire n'est PAS opposable…", o:["Au conjoint du client","À l'employeur du client","À l'administration fiscale","À un autre établissement de crédit"], a:2, e:"Fisc, juge pénal, douanes, commissaire de justice, notaire, URSSAF… Le conjoint reste un tiers."},
+ {q:"Capital social minimum pour obtenir un agrément de banque ?", o:["37 000 €","1 million d'euros","5 millions d'euros","50 millions d'euros"], a:2, e:"Au moins 5 millions d'euros."},
+ {q:"Dans la procédure du droit au compte, qui désigne la banque ?", o:["Le juge","La Banque de France","L'ACPR","Le préfet"], a:1, e:"La personne refusée saisit la Banque de France, qui désigne un établissement."}
+];
+/* ================= OUTILS ================= */
+const $ = (s, el=document) => el.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('dbq_'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('dbq_'+k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){
+  return ' ' + String(s).toLowerCase()
+    .replace(/œ/g,'oe').replace(/æ/g,'ae')
+    .normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’`´]/g,"'")
+    .replace(/[-–—.,;:!?()«»"\/\n\r\t]/g,' ')
+    .replace(/\s+/g,' ') + ' ';
+}
+// pré-normalise les mots-clés
+CAS.forEach(c => c.elements.forEach(el => { el._g = el.groups.map(g => g.map(k => norm(k).trim())); }));
+
+/* ================= CORRECTION ================= */
+function grade(cas, raw){
+  const t = norm(raw);
+  const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+  let earned = 0, max = 0;
+  const res = cas.elements.map(el => {
+    const found = el._g.map(g => g.some(k => t.includes(k)));
+    const nb = found.filter(Boolean).length;
+    const need = el.need || el._g.length;
+    let status = 'ko', pts = 0;
+    if (nb >= need){ status='ok'; pts=el.pts; }
+    else if (nb > 0 && nb >= Math.ceil(need/2)){ status='mid'; pts=el.pts/2; }
+    earned += pts; max += el.pts;
+    return {el, status, pts};
+  });
+  const m = {
+    probleme: /probleme|question de droit|question qui se pose|question se pose|se pose la question|la question est|il s'agit de savoir|il convient de (se demander|determiner|savoir)/.test(t) || raw.includes('?'),
+    majeure: /en droit|article| art |code civil|code de commerce| cmf |code monetaire|jurisprudence|cour de cassation| cass |arret|decret| l ?\d{3} \d/.test(t),
+    mineure: /en l'espece|en l espece|en lespece|en l'occurrence|dans notre cas|dans le cas present|dans cette affaire|en l'occurence/.test(t),
+    conclusion: /conclusion|par consequent|en definitive|pour conclure|il en resulte|au final| donc | ainsi /.test(t)
+  };
+  const methode = Object.values(m).filter(Boolean).length; // /4
+  const sources = (t.match(/article| art | cass |arret|decret|jurisprudence| l ?\d{3} \d| (19|20)\d{2} |code /g) || []).length;
+  const especeCount = (t.match(/en l'espece|en l espece|en lespece/g) || []).length;
+  let fond = max ? earned/max*16 : 0;
+  let note = Math.round((fond + methode) * 2) / 2;
+  if (words < 40) note = Math.min(note, 6);
+  return {res, m, methode, note, words, sources, especeCount};
+}
+
+function appreciation(n){
+  if (n >= 16) return ['ok','Très bon travail : copie solide, prête pour le DS.'];
+  if (n >= 13) return ['ok','Bonne copie : quelques notions à ajouter pour viser 16+.'];
+  if (n >= 10) return ['mid','Moyenne atteinte, mais des notions clés manquent.'];
+  if (n >= 7) return ['mid','Fragile : reprends la fiche sur ce thème et recommence.'];
+  return ['ko','Insuffisant : relis le cours et le corrigé, puis réessaie.'];
+}
+
+/* ================= PAGES ================= */
+const pages = {
+accueil(){
+  const ess = store.get('ess', []);
+  const done = CAS.filter(c => store.get('best_'+c.id, null) !== null).length;
+  app.innerHTML = `
+  <h2>Réviser le droit bancaire</h2>
+  <p class="lead">Tout ton cours au même endroit, les points qui risquent de tomber, la méthode, et des cas pratiques corrigés automatiquement pour t'entraîner avant le DS de vendredi et le DM.</p>
+  <div class="grid cols-3">
+    <div class="card"><span class="pill gold">Étape 1</span><h3 style="margin-top:10px">★ Points à connaître</h3><p>${ess.length} / ${ESSENTIELS.length} points cochés comme sus.</p><div class="progress"><div style="width:${ess.length/ESSENTIELS.length*100}%"></div></div><p style="margin-top:14px"><a class="btn" href="#essentiel">Réviser</a></p></div>
+    <div class="card"><span class="pill">Étape 2</span><h3 style="margin-top:10px">Méthode du cas pratique</h3><p>Le syllogisme en 5 étapes, les pièges et les mots qui rapportent des points.</p><p style="margin-top:14px"><a class="btn ghost" href="#methode">Voir la méthode</a></p></div>
+    <div class="card"><span class="pill ok">Étape 3</span><h3 style="margin-top:10px">Cas pratiques</h3><p>${done} / ${CAS.length} cas tentés. Rédige, clique sur « Corriger », lis les points à améliorer.</p><p style="margin-top:14px"><a class="btn gold" href="#cas">S'entraîner</a></p></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Plan conseillé d'ici vendredi</h3>
+    <ol>
+      <li><b>Aujourd'hui :</b> apprends les points ★ et refais le quiz express jusqu'à 15/18.</li>
+      <li><b>Demain :</b> 3 cas pratiques en conditions réelles (chrono), en particulier « Le livret de Léa », « Papi Marcel » et « Les 80 000 € de M. Garnier ».</li>
+      <li><b>Veille du DS :</b> relis le tableau des articles et arrêts, et refais les cas où tu as eu moins de 12.</li>
+    </ol>
+  </div>`;
+},
+essentiel(){
+  const ess = new Set(store.get('ess', []));
+  app.innerHTML = `
+  <h2><span class="star">★</span> Points à connaître absolument</h2>
+  <p class="lead">Les passages marqués « À CONNAÎTRE », « Absolument connaître » ou signalés par une flèche dans tes deux cours. Coche ceux que tu sais réciter.</p>
+  <div class="card no-print"><div class="row" style="justify-content:space-between"><b id="essCount"></b><button class="btn ghost" id="essReset">Tout décocher</button></div><div class="progress" style="margin-top:10px"><div id="essBar"></div></div></div>
+  <div id="essList">${ESSENTIELS.map((p,i)=>`
+    <div class="card kp ${ess.has(i)?'done':''}" data-i="${i}">
+      <input type="checkbox" ${ess.has(i)?'checked':''} aria-label="Je sais">
+      <div><h4>${esc(p.t)}</h4><div>${esc(p.d)}</div><div class="meta" style="margin-top:6px">${esc(p.src)}</div></div>
+    </div>`).join('')}</div>`;
+  const upd = () => { $('#essCount').textContent = `${ess.size} / ${ESSENTIELS.length} points sus`; $('#essBar').style.width = (ess.size/ESSENTIELS.length*100)+'%'; store.set('ess',[...ess]); };
+  upd();
+  app.querySelectorAll('.kp input').forEach(cb => cb.addEventListener('change', e => {
+    const card = e.target.closest('.kp'); const i = +card.dataset.i;
+    e.target.checked ? ess.add(i) : ess.delete(i); card.classList.toggle('done', e.target.checked); upd();
+  }));
+  $('#essReset').onclick = () => { ess.clear(); pages.essentiel(); };
+},
+fiche(){
+  app.innerHTML = `
+  <h2>Fiche de cours</h2>
+  <p class="lead">Les deux cours fusionnés, dans l'ordre du plan. Les <span class="star">★</span> signalent les points à connaître.</p>
+  <div class="row no-print" style="margin-bottom:14px"><button class="btn ghost" id="openAll">Tout ouvrir</button><button class="btn ghost" id="closeAll">Tout fermer</button><button class="btn ghost" onclick="window.print()">Imprimer</button></div>
+  ${FICHE.map((s,i)=>`<details class="acc" ${i===0?'open':''}><summary>${s.titre}</summary><div class="acc-body">${s.html}</div></details>`).join('')}`;
+  $('#openAll').onclick = () => app.querySelectorAll('details').forEach(d=>d.open=true);
+  $('#closeAll').onclick = () => app.querySelectorAll('details').forEach(d=>d.open=false);
+},
+methode(){
+  app.innerHTML = `
+  <h2>Méthode du cas pratique</h2>
+  <p class="lead">Un cas pratique se résout par un syllogisme : la règle de droit, appliquée aux faits, donne la solution. Un syllogisme par question, dans l'ordre des faits.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3 style="margin-top:0">Les 5 étapes</h3><ol>
+      <li><b>Faits qualifiés</b> (3-4 lignes) : « Léa, 15 ans » devient « une mineure non émancipée ».</li>
+      <li><b>Problème de droit</b>, en question générale : « Un mineur non émancipé peut-il seul… ? »</li>
+      <li><b>En droit (majeure)</b> : la règle + sa source (article, arrêt). Principe, puis exceptions.</li>
+      <li><b>En l'espèce (mineure)</b> : applique la règle aux faits, détail par détail. C'est là que sont les points.</li>
+      <li><b>Conclusion</b> : réponse nette à la question + conseil au client.</li></ol></div>
+    <div class="card"><h3 style="margin-top:0">Les pièges</h3><ul>
+      <li>Répondre sans citer d'article ni d'arrêt.</li>
+      <li>Réciter le cours sans revenir aux faits.</li>
+      <li>Oublier l'exception qui change tout (16 ans, anomalie apparente, convention de compensation…).</li>
+      <li>Ne pas trancher (« ça dépend » sans conclusion).</li></ul>
+      <h4>Mots qui rapportent des points</h4>
+      <p>acte d'administration / de disposition · représentant légal · solidarité active / passive · agrément ACPR-BCE · non-ingérence · anomalie apparente · déclaration de soupçon TRACFIN · approbation tacite · titre exécutoire · solde bancaire insaisissable · emprunteur non averti</p></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Modèle de rédaction</h3>
+  <p><i>« <b>Problème :</b> un majeur sous curatelle peut-il clôturer seul son PEL ? <b>En droit,</b> le majeur sous curatelle accomplit seul les actes d'administration, mais les actes de disposition exigent l'assistance du curateur (décret du 22 décembre 2008). <b>En l'espèce,</b> Marcel veut clôturer son PEL pour donner 30 000 € : c'est un acte de disposition, et son curateur est absent. <b>Par conséquent,</b> la banque doit refuser tant que le curateur n'assiste pas Marcel. »</i></p></div>
+  <h3>Questions d'argumentation : plans proposés</h3>
+  <p class="lead">Pour l'examen final : une vraie introduction (accroche, définitions, contexte, problématique, annonce), 2 parties et 2 sous-parties minimum, avec des exemples.</p>
+  ${ARGU.map(a=>`<details class="acc"><summary>« ${a.sujet} »</summary><div class="acc-body">${a.plan}</div></details>`).join('')}`;
+},
+cas(id){
+  if (id) return renderCase(id);
+  app.innerHTML = `
+  <h2>Cas pratiques</h2>
+  <p class="lead">Choisis un cas, rédige ta réponse comme au DS, puis clique sur « Corriger ». Tu obtiens une note indicative, la liste des notions trouvées ou manquantes, et les points à améliorer. Ta réponse est sauvegardée dans ton navigateur.</p>
+  <div class="grid cols-3">${CAS.map(c=>{
+    const best = store.get('best_'+c.id, null);
+    const cls = best===null ? '' : best>=13 ? 'ok' : best>=10 ? 'mid' : 'ko';
+    return `<div class="card case-card" data-id="${c.id}" tabindex="0">
+      <div class="row"><span class="pill">${esc(c.theme)}</span><span class="pill gold">${c.niveau}</span></div>
+      <h4>${esc(c.titre)}</h4>
+      <p>${c.questions.length} question${c.questions.length>1?'s':''} · ${c.duree} min conseillées</p>
+      <p>${best===null ? '<span class="meta">Pas encore tenté</span>' : `<span class="pill ${cls}">Meilleure note : ${best}/20</span>`}</p>
+    </div>`;}).join('')}</div>`;
+  app.querySelectorAll('.case-card').forEach(el => {
+    const go = () => location.hash = '#cas/'+el.dataset.id;
+    el.onclick = go; el.onkeydown = e => { if(e.key==='Enter') go(); };
+  });
+},
+quiz(){
+  let i = 0, score = 0; const order = QUIZ.map((_,k)=>k).sort(()=>Math.random()-.5);
+  const draw = () => {
+    if (i >= order.length){
+      const best = Math.max(score, store.get('quizBest', 0)); store.set('quizBest', best);
+      app.innerHTML = `<h2>Quiz express</h2><div class="card"><div class="score"><div class="big">${score}<small> / ${QUIZ.length}</small></div><div>${score>=15?'Excellent, tu maîtrises les bases.':score>=11?'Bien, revois les points ★ manqués.':'Relis les points ★ puis recommence.'}<div class="meta">Meilleur score : ${best} / ${QUIZ.length}</div></div></div><p style="margin-top:16px"><button class="btn" id="again">Recommencer</button></p></div>`;
+      $('#again').onclick = pages.quiz; return;
+    }
+    const q = QUIZ[order[i]];
+    app.innerHTML = `<h2>Quiz express</h2><p class="lead">Question ${i+1} / ${QUIZ.length} · score : ${score}</p>
+      <div class="card"><h4 style="margin-top:0;font-size:1.1rem">${esc(q.q)}</h4>
+      <div id="opts">${q.o.map((o,k)=>`<button class="q-opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+      <div id="expl" class="notice hidden" style="margin-top:12px"></div>
+      <p style="margin-top:14px"><button class="btn hidden" id="next">Suivante</button></p></div>`;
+    app.querySelectorAll('.q-opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; app.querySelectorAll('.q-opt').forEach(x=>x.disabled=true);
+      app.querySelectorAll('.q-opt')[q.a].classList.add('good');
+      if (k===q.a) score++; else b.classList.add('bad');
+      const ex=$('#expl'); ex.innerHTML=(k===q.a?'<b>Exact.</b> ':'<b>Raté.</b> ')+esc(q.e); ex.classList.remove('hidden');
+      $('#next').classList.remove('hidden'); $('#next').focus();
+    });
+    $('#next').onclick = () => { i++; draw(); };
+  };
+  draw();
+},
+sources(){
+  app.innerHTML = `<h2>Articles et arrêts à citer</h2><p class="lead">Dans un cas pratique, chaque « En droit » doit s'appuyer sur une source. Voici lesquelles utiliser, et quand.</p>
+  <div class="table-wrap"><table><tr><th>Source</th><th>Ce qu'elle dit</th><th>À utiliser quand…</th></tr>
+  ${SOURCES.map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</table></div>
+  <div class="notice">Attention aux dates qui diffèrent entre tes deux cours (loi de 1945 : 2 ou 6 décembre ; loi de 1930 : 1er ou 19 juin). Ce site retient le 2 décembre 1945 et le 19 juin 1930 : vérifie avec ta professeure.</div>`;
+}
+};
+
+/* ================= PAGE D'UN CAS ================= */
+let chronoTimer = null;
+function renderCase(id){
+  const c = CAS.find(x=>x.id===id); if(!c){ location.hash='#cas'; return; }
+  const saved = store.get('ans_'+id, '');
+  app.innerHTML = `
+  <p class="no-print"><a href="#cas">← Tous les cas</a></p>
+  <div class="row"><span class="pill">${esc(c.theme)}</span><span class="pill gold">${c.niveau}</span><span class="meta">${c.duree} min conseillées</span></div>
+  <h2 style="margin-top:8px">${esc(c.titre)}</h2>
+  <div class="card enonce">${c.enonce}
+    <div class="qs"><b>Questions :</b><ol style="margin:6px 0 0">${c.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <b>Ta réponse</b>
+      <div class="row"><span class="chrono" id="chrono">${String(c.duree).padStart(2,'0')}:00</span><button class="btn ghost" id="chronoBtn">Lancer le chrono</button></div>
+    </div>
+    <textarea id="answer" placeholder="Rédige comme au DS : pour chaque question, problème de droit → en droit (articles, arrêts) → en l'espèce → conclusion.">${esc(saved)}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      <span class="meta" id="wc"></span>
+      <div class="row">
+        <button class="btn gold" id="btnGrade">Corriger ma réponse</button>
+        <button class="btn ghost" id="btnCorrige">Voir le corrigé</button>
+        <button class="btn ghost" id="btnClaude" title="Copie l'énoncé, ta réponse et la grille pour une correction détaillée par Claude">Copier pour Claude</button>
+      </div>
+    </div>
+  </div>
+  <div id="result"></div>
+  <div class="card hidden" id="corrige"><h3 style="margin-top:0">Corrigé type</h3><div class="corrige">${c.corrige}</div></div>`;
+  const ta = $('#answer');
+  const wc = () => { const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('#wc').textContent = n+' mots · sauvegarde automatique'; };
+  wc(); ta.addEventListener('input', () => { store.set('ans_'+id, ta.value); wc(); });
+
+  // chrono
+  clearInterval(chronoTimer); let left = c.duree*60, running=false;
+  const show = () => { const m=Math.floor(Math.abs(left)/60), s=Math.abs(left)%60; $('#chrono').textContent=(left<0?'-':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); $('#chrono').style.color = left<0 ? 'var(--ko)' : ''; };
+  $('#chronoBtn').onclick = () => {
+    running = !running; $('#chronoBtn').textContent = running ? 'Pause' : 'Reprendre';
+    if (running){ chronoTimer = setInterval(()=>{ left--; show(); if(left===0) toast('Temps écoulé : termine ta conclusion !'); },1000); }
+    else clearInterval(chronoTimer);
+  };
+
+  $('#btnGrade').onclick = () => {
+    if (ta.value.trim().length < 20){ toast('Écris d\'abord ta réponse.'); return; }
+    const g = grade(c, ta.value);
+    const prev = store.get('best_'+id, null);
+    if (prev===null || g.note > prev) store.set('best_'+id, g.note);
+    const [cls, txt] = appreciation(g.note);
+    const ok = g.res.filter(r=>r.status==='ok'), mid = g.res.filter(r=>r.status==='mid'), ko = g.res.filter(r=>r.status==='ko');
+    const conseils = [];
+    if (g.words < 150) conseils.push(`Ta copie fait ${g.words} mots : c'est trop court pour un cas pratique de ${c.questions.length} questions. Développe surtout le « en l'espèce ».`);
+    if (g.sources < c.questions.length) conseils.push('Cite plus de sources : au moins un article ou un arrêt par question (voir l\'onglet « Articles & arrêts »).');
+    if (g.especeCount && g.especeCount < c.questions.length) conseils.push(`Tu as écrit « en l'espèce » ${g.especeCount} fois pour ${c.questions.length} questions : fais un syllogisme complet pour chaque question.`);
+    if (!g.m.probleme) conseils.push('Pose un problème de droit sous forme de question générale, au début de chaque partie.');
+    if (!g.m.mineure) conseils.push('Utilise explicitement « En l\'espèce » pour appliquer la règle aux faits : c\'est la partie la plus notée.');
+    if (!g.m.conclusion) conseils.push('Termine chaque question par une conclusion nette (« Par conséquent, la banque doit… »).');
+    const li = r => `<li class="${r.status}"><span class="t">${r.status==='ok'?'✓':r.status==='mid'?'≈':'✗'} ${esc(r.el.label)}</span> <span class="meta">(${r.pts}/${r.el.pts} pt)</span>${r.status!=='ok'?`<span class="tip">À améliorer : ${esc(r.el.tip)}</span>`:''}</li>`;
+    $('#result').innerHTML = `
+    <div class="card">
+      <div class="score"><div class="big">${g.note}<small> / 20</small></div><div><span class="pill ${cls}">${txt}</span><div class="meta" style="margin-top:6px">Fond : ${ok.length} notion(s) trouvée(s), ${mid.length} partielle(s), ${ko.length} manquante(s) · Méthode : ${g.methode}/4${prev!==null?` · Meilleure note avant : ${prev}/20`:''}</div></div></div>
+      ${ko.length||mid.length ? `<h3>Points à améliorer</h3><ul class="fb-list">${[...ko,...mid].map(li).join('')}</ul>` : '<p><b>Toutes les notions attendues sont présentes.</b> Vérifie maintenant la qualité du raisonnement avec le corrigé.</p>'}
+      ${ok.length ? `<h3>Ce qui est bien</h3><ul class="fb-list">${ok.map(li).join('')}</ul>`:''}
+      <h3>Méthode</h3>
+      <ul class="fb-list">
+        ${[['probleme','Problème de droit posé'],['majeure','Règle de droit citée (en droit)'],['mineure','Application aux faits (en l\'espèce)'],['conclusion','Conclusion']].map(([k,l])=>`<li class="${g.m[k]?'ok':'ko'}"><span class="t">${g.m[k]?'✓':'✗'} ${l}</span></li>`).join('')}
+      </ul>
+      ${conseils.length?`<h3>Conseils</h3><ul>${conseils.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+      <p class="notice">La correction automatique repère les notions et la structure attendues : elle ne juge pas la justesse de chaque phrase. Compare toujours avec le corrigé, ou clique sur « Copier pour Claude » pour une correction détaillée.</p>
+    </div>`;
+    $('#result').scrollIntoView({behavior:'smooth'});
+  };
+  $('#btnCorrige').onclick = () => { const k=$('#corrige'); k.classList.toggle('hidden'); $('#btnCorrige').textContent = k.classList.contains('hidden')?'Voir le corrigé':'Masquer le corrigé'; if(!k.classList.contains('hidden')) k.scrollIntoView({behavior:'smooth'}); };
+  $('#btnClaude').onclick = () => {
+    const tmp = document.createElement('div'); tmp.innerHTML = c.enonce;
+    const prompt = `Tu es correcteur en droit bancaire (licence). Corrige mon cas pratique comme un professeur : note sur 20, points forts, points à améliorer, erreurs juridiques, et vérifie la méthode (problème de droit, en droit, en l'espèce, conclusion pour chaque question).
+
+ÉNONCÉ :
+${tmp.innerText.trim()}
+
+QUESTIONS :
+${c.questions.map((q,i)=>(i+1)+'. '+q).join('\n')}
+
+NOTIONS ATTENDUES (grille) :
+${c.elements.map(e=>'- '+e.label+' ('+e.pts+' pt)').join('\n')}
+
+MA RÉPONSE :
+${ta.value.trim() || '(vide)'}`;
+    const done = () => toast('Copié ! Colle-le dans une conversation avec Claude.');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(prompt).then(done, () => fallbackCopy(prompt, done));
+    else fallbackCopy(prompt, done);
+  };
+}
+function fallbackCopy(text, cb){
+  const t=document.createElement('textarea'); t.value=text; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+  try{ document.execCommand('copy'); cb(); }catch(e){ toast('Copie impossible : sélectionne le texte à la main.'); }
+  t.remove();
+}
+
+/* ================= ROUTEUR ================= */
+function route(){
+  clearInterval(chronoTimer);
+  const h = (location.hash || '#accueil').slice(1);
+  const [tab, sub] = h.split('/');
+  const fn = pages[tab] ? tab : 'accueil';
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.tab===fn));
+  pages[fn](sub);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
