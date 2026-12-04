@@ -832,6 +832,42 @@ CAS.unshift({
  ],
  corrige: `<p class="notice">Version détaillée et termes à utiliser : onglet <a href="#dm">DM 2</a>.</p>` + DM_COPIE
 });
+/* ================= CAS : RETRAIT D'AGRÉMENT, ASSURANCE VIE ET CRÉDIT ================= */
+CAS.splice(1, 0, {
+ id:"retrait-av", titre:"Retrait d'agrément : l'assurance vie de M. Roussel", theme:"Agrément, crédit et nantissement", niveau:"Sujet d'examen", duree:45,
+ enonce:`<p><i>Sujet de l'année dernière. Vous êtes conseiller bancaire.</i></p>
+<p>M. Roussel est client de la Banque Atlantique. Il y a souscrit une assurance vie sur laquelle il a placé 60 000 €. Il a aussi obtenu de cette banque un crédit de 40 000 €, qu'il rembourse chaque mois. En garantie de ce crédit, il a <b>nanti son assurance vie</b> au profit de la banque.</p>
+<p>M. Roussel apprend par la presse que la BCE va retirer son agrément à la Banque Atlantique. Inquiet, il vient vous voir : il a peur de perdre son assurance vie, et se demande s'il doit continuer à rembourser son crédit, « puisque la banque va disparaître ».</p>`,
+ questions:["Qualifiez la situation et expliquez les conséquences du retrait d'agrément.","M. Roussel risque-t-il de perdre son assurance vie ?","Doit-il continuer à rembourser son crédit ? Quel est le rôle du nantissement ?","Que lui conseillez-vous ?"],
+ elements:[
+  {label:"Retrait d'agrément par la BCE sur proposition de l'ACPR", pts:2, groups:[["retrait"],["bce"],["acpr"]], need:2, tip:"Décris la procédure : l'agrément est retiré par la BCE, sur proposition de l'ACPR (parallélisme des formes : l'autorité qui accorde peut retirer)."},
+  {label:"Retrait-sanction : effet immédiat, liquidation", pts:2, groups:[["sanction","immédiat"],["liquidation","liquidateur"]], need:1, tip:"Précise les effets : retrait-sanction à effet immédiat, qui entraîne la liquidation de la personne morale."},
+  {label:"Reprise des opérations en cours par un autre établissement", pts:2, groups:[["repris","reprise","concurrent","autre établissement","autre banque"]], tip:"Selon le cours, les opérations en cours sont souvent reprises par un concurrent."},
+  {label:"Les contrats restent valables (Ass. plén., 4 mars 2005)", pts:2, groups:[["valable","pas nul","n'entraîne pas","n'entraine pas","pas annulé","pas de nullité","subsist"],["2005","assemblée plénière","contrat"]], tip:"Le défaut ou la perte d'agrément n'annule pas les contrats conclus (raisonnement de l'Ass. plén., 4 mars 2005)."},
+  {label:"Crédit : il continue jusqu'à son terme, le client doit payer", pts:3, groups:[["terme","continuer à rembourser","doit rembourser","doit continuer","reste dû","reste du","dette"]], tip:"Règle du cours : un crédit déjà accordé continue jusqu'à son terme. M. Roussel doit continuer à rembourser (au liquidateur ou au repreneur)."},
+  {label:"Assurance vie : protection du client / restitution du placement", pts:2, groups:[["assurance vie"],["protég","protection","restitu","rendu","récupér","pas perdu","ne perd pas"]], tip:"Protection du client : les placements doivent lui être restitués ; il ne perd pas son assurance vie."},
+  {label:"Assureur = personne morale distincte de la banque", pts:2, groups:[["compagnie d'assurance","assureur","personne morale distincte","distincte","bancassurance","fgap"]], tip:"Bonus solide : l'assurance vie est gérée par une compagnie d'assurance, personne morale distincte de la banque ; elle n'entre pas dans la liquidation (FGAP jusqu'à 70 000 € si l'assureur fait faillite)."},
+  {label:"Nantissement : garantie du crédit, créancier nanti", pts:3, groups:[["nantissement","nanti"],["garantie","sûreté","créancier"]], tip:"Explique le nantissement : l'assurance vie garantit le crédit ; la banque est créancier nanti."},
+  {label:"Arrêter de payer = réalisation du nantissement sur l'assurance vie", pts:3, groups:[["réalis","se payer","saisir","prélever","perdre son assurance","déchéance du terme"]], tip:"Le paradoxe : s'il arrête de rembourser, le créancier se paie sur l'assurance vie nantie. C'est l'arrêt des paiements qui mettrait son épargne en danger."},
+  {label:"Le nantissement suit la créance (accessoire)", pts:1, groups:[["accessoire","suit la créance","suit le crédit","transmis","repreneur"]], tip:"La garantie est l'accessoire du crédit : si le crédit est repris, le nantissement suit."},
+  {label:"Conseil : continuer, ou rembourser par anticipation et obtenir la mainlevée", pts:2, groups:[["anticip","mainlevée","main levée","lever le nantissement","levée"]], tip:"Propose une solution : continuer les échéances, ou rembourser par anticipation (par exemple avec une partie de l'assurance vie, avec l'accord du créancier) pour obtenir la mainlevée du nantissement."}
+ ],
+ corrige:`<h4>1. La situation et le retrait d'agrément</h4>
+<p><b>Faits qualifiés :</b> un client personne physique est lié à un établissement de crédit (art. L511-1 CMF) par un contrat de crédit et par une assurance vie, qu'il a nantie en garantie du crédit. L'établissement va perdre son agrément.</p>
+<p><b>Problème :</b> quel est le sort des contrats en cours d'un client lorsque l'établissement perd son agrément, et le client peut-il cesser de rembourser son crédit ?</p>
+<p><b>En droit :</b> l'agrément est accordé et retiré par la BCE, sur proposition de l'ACPR (parallélisme des formes). Le retrait-sanction a un effet immédiat et entraîne la liquidation de la personne morale ; les opérations en cours sont souvent reprises par un concurrent. Le client est protégé : un crédit déjà accordé continue jusqu'à son terme et les placements sont restitués. La perte d'agrément n'entraîne pas la nullité des contrats (raisonnement de l'Ass. plén., 4 mars 2005).</p>
+<p><b>En l'espèce :</b> la Banque Atlantique sera liquidée, mais les contrats de M. Roussel ne disparaissent pas.</p>
+<h4>2. L'assurance vie</h4>
+<p><b>En droit :</b> selon le cours, le retrait d'agrément s'accompagne d'une protection du client, dont les placements sont restitués. Précision hors cours : une assurance vie est souscrite auprès d'une compagnie d'assurance, personne morale distincte de la banque, qui n'en est que le distributeur ; les fonds n'entrent pas dans la liquidation de la banque. Si l'assureur lui-même faisait faillite, le FGAP garantit l'assuré jusqu'à 70 000 €.</p>
+<p><b>En l'espèce :</b> les 60 000 € de M. Roussel sont protégés.</p>
+<p><b>Conclusion :</b> il ne perd pas son assurance vie du fait du retrait d'agrément.</p>
+<h4>3. Le crédit et le nantissement</h4>
+<p><b>En droit :</b> le contrat de crédit reste valable et se poursuit jusqu'à son terme ; la créance est recouvrée par le liquidateur ou par l'établissement repreneur. Le nantissement est une sûreté, accessoire de la créance : il la suit en cas de reprise. Tant que la dette n'est pas payée, le client ne peut pas disposer librement du contrat nanti ; s'il ne paie plus, le créancier peut prononcer la déchéance du terme et réaliser la garantie, c'est-à-dire se payer sur la valeur de l'assurance vie.</p>
+<p><b>En l'espèce :</b> l'idée de M. Roussel d'arrêter de rembourser est dangereuse : c'est précisément ce qui exposerait son assurance vie.</p>
+<p><b>Conclusion :</b> il doit continuer à rembourser son crédit.</p>
+<h4>4. Le conseil au client</h4>
+<p>« Rassurez-vous : le retrait d'agrément n'annule ni votre crédit ni votre assurance vie, qui est gérée par une compagnie d'assurance distincte. Continuez à payer vos échéances, qui seront versées au liquidateur ou à la banque qui reprendra votre crédit. Si vous le souhaitez, vous pouvez rembourser par anticipation, par exemple avec une partie de votre assurance vie et l'accord du créancier : vous obtiendrez alors la mainlevée du nantissement et retrouverez la libre disposition de votre épargne. »</p>`
+});
 /* ================= OUTILS ================= */
 const $ = (s, el=document) => el.querySelector(s);
 const app = $('#app');
