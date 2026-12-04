@@ -38,7 +38,7 @@ h4{margin:18px 0 6px;font-size:1rem}
 .grid{display:grid;gap:16px}
 .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:99px;background:#eef2f8;color:var(--navy-2);font-weight:600;letter-spacing:.2px}
+.pill{display:inline-block;white-space:nowrap;font-size:.75rem;padding:2px 9px;border-radius:99px;background:#eef2f8;color:var(--navy-2);font-weight:600;letter-spacing:.2px}
 .pill.gold{background:var(--gold-soft);color:#8a6220}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.mid{background:var(--mid-soft);color:var(--mid)}
@@ -126,6 +126,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
       <a href="#essentiel" data-tab="essentiel">★ À connaître</a>
       <a href="#fiche" data-tab="fiche">Fiche de cours</a>
       <a href="#methode" data-tab="methode">Méthode</a>
+      <a href="#dm" data-tab="dm">DM 2</a>
       <a href="#cas" data-tab="cas">Cas pratiques</a>
       <a href="#quiz" data-tab="quiz">Quiz express</a>
       <a href="#sources" data-tab="sources">Articles & arrêts</a>
@@ -678,6 +679,159 @@ const QUIZ = [
  {q:"Capital social minimum pour obtenir un agrément de banque ?", o:["37 000 €","1 million d'euros","5 millions d'euros","50 millions d'euros"], a:2, e:"Au moins 5 millions d'euros."},
  {q:"Dans la procédure du droit au compte, qui désigne la banque ?", o:["Le juge","La Banque de France","L'ACPR","Le préfet"], a:1, e:"La personne refusée saisit la Banque de France, qui désigne un établissement."}
 ];
+/* ================= DM 2 : M. CATEAU ================= */
+const DM_COPIE = `<p><b>1. Qualification</b></p>
+<p>M. Cateau, personne physique de 45 ans, sollicite auprès de la banque BIF &amp; Co un prêt immobilier de 200 000 € sur 20 ans au taux nominal de 3,5 %. Il s'agit d'une opération de crédit, donc d'une opération de banque : un acte de commerce pour la banque (art. L110-1 C. com.) et un acte civil pour le client. Bien que chirurgien-dentiste, il emprunte pour un achat personnel : il est consommateur et emprunteur non averti en matière financière. Nous sommes en phase précontractuelle, le contrat n'étant pas encore conclu. Le litige porte sur l'assurance emprunteur de 90 € par mois, soit 21 600 € sur 20 ans, qui ne lui a pas été annoncée. Points importants : il est divorcé, seul emprunteur, avec deux enfants ; sa profession exige des garanties adaptées.</p>
+<p><b>2. Arguments et erreurs de la banque</b></p>
+<p>La banque peut faire valoir que l'assurance emprunteur est exigée dans tout prêt immobilier et protège le client, ses enfants et la banque en cas de décès ou d'invalidité. Si l'offre et la FISE la mentionnent, elle pourra prouver son information. Enfin, M. Cateau est encore dans son délai de réflexion : il ne subit aucun préjudice.</p>
+<p>Cependant, plusieurs erreurs ont été commises. D'abord, un manquement au devoir d'information, renforcé envers un particulier en raison de l'asymétrie d'information (art. 1112-1 C. civ.) : M. Bof n'a présenté que le taux nominal, alors que le TAEG doit inclure le coût de l'assurance exigée. Le consentement du client n'a donc pas été éclairé. Ensuite, le banquier doit éclairer l'emprunteur sur l'adéquation de l'assurance à sa situation personnelle (Cass. ass. plén., 2 mars 2007). Il fallait aussi vérifier son taux d'endettement (35 % maximum selon le HCSF) et le mettre en garde (Cass. ch. mixte, 29 juin 2007). Enfin, une acceptation immédiate est sans effet : l'emprunteur ne peut accepter l'offre que 10 jours après l'avoir reçue (art. L313-34 C. consom.). La faute de M. Bof engage la banque.</p>
+<p><b>3. Écueils et résolution</b></p>
+<p>Il faut éviter de nier le problème, de rejeter la faute sur mon collègue, de presser le client de signer ou de promettre la suppression d'une assurance exigée.</p>
+<p>J'écouterais d'abord M. Cateau et reconnaîtrais le défaut d'information. Je lui présenterais le coût réel : 1 249,92 € par mois assurance comprise, et le TAEG. Je lui expliquerais l'intérêt de l'assurance pour protéger ses enfants, avec des garanties adaptées à sa profession. Je lui rappellerais qu'il peut choisir un autre assureur offrant des garanties équivalentes (loi Lagarde de 2010) et en changer à tout moment (loi Lemoine de 2022). Si nécessaire, j'ajusterais la durée ou l'apport et proposerais un geste commercial, comme la gratuité des frais de dossier, avec l'accord de ma hiérarchie. Je lui remettrais une nouvelle offre conforme, avec un nouveau délai de réflexion de 10 jours, et garderais une trace écrite de l'entretien. Ainsi, le client est protégé, la banque respecte ses obligations et conserve un client de longue date.</p>`;
+
+const DM_TERMES = [
+ ["Opération de crédit / opération de banque","Le prêt est une opération de banque, acte de commerce pour la banque (art. L110-1 C. com.).","cours"],
+ ["Devoir d'information","Le banquier doit informer et s'assurer que le client a compris ; devoir renforcé pour un particulier.","cours"],
+ ["Asymétrie d'information","La banque en sait plus que le client : c'est ce qui justifie le devoir d'information.","cours"],
+ ["Consentement libre et éclairé (les 3 C)","Capacité, consentement, contenu. Sans information sur l'assurance, le consentement n'est pas éclairé.","cours"],
+ ["Devoir de mise en garde / emprunteur non averti","Alerter l'emprunteur non averti sur le risque d'endettement excessif (Cass. ch. mixte, 29 juin 2007).","cours"],
+ ["HCSF / taux d'endettement","Le Haut Conseil de stabilité financière limite le taux d'endettement à 35 % des revenus, assurance comprise, et la durée à 25 ans.","cours"],
+ ["Loi Lagarde (2010)","Libre choix de l'assurance emprunteur : délégation à un autre assureur offrant des garanties équivalentes.","cours"],
+ ["Obligation précontractuelle d'information (art. 1112-1 C. civ.)","Celui qui connaît une information déterminante pour le consentement de l'autre doit la lui donner.","hors"],
+ ["Assurance emprunteur","Couvre le remboursement en cas de décès, d'invalidité ou d'incapacité. Exigée en pratique par la banque pour un prêt immobilier.","hors"],
+ ["TAEG","Taux annuel effectif global : coût total du crédit en %, intérêts + assurance exigée + frais. Différent du taux nominal (3,5 %).","hors"],
+ ["Offre de prêt et FISE","La banque remet par écrit une offre et une fiche d'information standardisée européenne détaillant le coût du crédit.","hors"],
+ ["Délai de réflexion de 10 jours (art. L313-34 C. consom.)","L'emprunteur ne peut accepter l'offre que 10 jours après l'avoir reçue. Une acceptation plus tôt est sans effet.","hors"],
+ ["Devoir d'éclairer sur l'adéquation (Ass. plén., 2 mars 2007)","Le banquier doit expliquer si l'assurance couvre bien les risques propres à la situation du client ; remettre la notice ne suffit pas.","hors"],
+ ["Loi Lemoine (2022)","L'emprunteur peut changer d'assurance emprunteur à tout moment, sans frais, si les garanties sont équivalentes.","hors"],
+ ["Responsabilité de la banque","La faute du conseiller engage la banque, son employeur.","hors"]
+];
+
+const DM_HTML = `
+<h2>DM 2 : l'assurance oubliée de M. Cateau</h2>
+<p class="lead">Correction du devoir maison à rendre le 11/12/2026 (500 mots ± 10 %, copie manuscrite). Les termes marqués <span class="pill ok">Cours</span> viennent de ton cours ; ceux marqués <span class="pill">Hors cours</span> sont des règles du crédit immobilier qui rendent ta copie plus solide.</p>
+
+<div class="card">
+ <h3 style="margin-top:0">Comprendre le cas en 1 minute</h3>
+ <p>Un conseiller a vendu un prêt immobilier en ne parlant que du taux d'intérêt (3,5 %) et de la mensualité (1 159,92 €). Il a <b>oublié l'assurance emprunteur</b> (90 € par mois), qui fait pourtant partie du coût du crédit. Le client s'estime mal informé.</p>
+ <p>Toi, tu joues le rôle du <b>conseiller qui reprend le dossier</b>. Tu dois : 1) dire de quoi il s'agit juridiquement, 2) peser les arguments de la banque et ses erreurs, 3) proposer une solution qui satisfait le client <b>et</b> la banque. Le sujet le dit : pas de réponse unique, mais une réponse <b>justifiée</b>.</p>
+ <div class="key"><b>La phrase clé :</b> le prêt n'est pas encore signé (délai de réflexion de 10 jours), donc on peut encore tout corriger proprement avec une nouvelle offre complète.</div>
+</div>
+
+<div class="card">
+ <h3 style="margin-top:0">Les chiffres à mettre dans ta copie</h3>
+ <div class="table-wrap"><table>
+  <tr><th>Élément</th><th>Montant</th><th>Calcul</th></tr>
+  <tr><td>Mensualité hors assurance</td><td>1 159,92 €</td><td>Donnée du sujet</td></tr>
+  <tr><td>Mensualité assurance comprise</td><td><b>1 249,92 €</b></td><td>1 159,92 + 90</td></tr>
+  <tr><td>Coût de l'assurance sur 20 ans</td><td><b>21 600 €</b></td><td>90 × 240 mois</td></tr>
+  <tr><td>Coût des intérêts sur 20 ans</td><td>78 380,80 €</td><td>1 159,92 × 240 − 200 000</td></tr>
+  <tr><td>Coût total du crédit</td><td>≈ 99 981 €</td><td>Intérêts + assurance</td></tr>
+  <tr><td>Revenu minimum pour 35 % d'endettement</td><td>≈ 3 571 € nets / mois</td><td>1 249,92 ÷ 0,35 (hors autres charges)</td></tr>
+ </table></div>
+ <p class="meta">L'assurance représente plus d'un cinquième du coût total : ce n'est pas un détail, c'est une information déterminante.</p>
+</div>
+
+<h3>Question 1 : qualifier la situation</h3>
+<div class="card">
+ <p><b>Ce qu'il faut dire :</b></p>
+ <ul>
+  <li><b>Les parties :</b> la banque BIF &amp; Co (établissement de crédit, art. L511-1 CMF) et M. Cateau, <b>personne physique</b>, client de longue date.</li>
+  <li><b>L'opération :</b> un <b>prêt immobilier</b> = opération de crédit, donc opération de banque. Acte de commerce pour la banque (<b>art. L110-1 C. com.</b>), acte civil pour le client.</li>
+  <li><b>Le statut du client :</b> il est chirurgien-dentiste mais emprunte pour un <b>achat personnel</b> : c'est un <b>consommateur</b> et un <b>emprunteur non averti</b> en finance. Nuance : si le bien était son cabinet, ce serait un prêt professionnel.</li>
+  <li><b>Le moment :</b> phase <b>précontractuelle</b>. Une semaine après, il est encore dans le <b>délai de réflexion de 10 jours</b> : le contrat n'est pas conclu.</li>
+  <li><b>Le litige :</b> une <b>réclamation</b> pour <b>défaut d'information</b> sur l'<b>assurance emprunteur</b> (21 600 € sur 20 ans).</li>
+ </ul>
+ <p><b>Les points importants à mettre en avant :</b> divorcé donc <b>seul emprunteur</b> (assuré à 100 %) ; <b>deux enfants</b> à protéger en cas de décès ; prêt jusqu'à <b>65 ans</b> ; profession médicale qui exige des <b>garanties adaptées</b> (incapacité à exercer) ; conseiller absent mais c'est <b>la banque</b> qui répond de son salarié.</p>
+ <p><b>Problème de droit :</b> <i>la banque qui présente un prêt immobilier sans informer l'emprunteur du coût de l'assurance exigée manque-t-elle à ses obligations, et comment résoudre le litige ?</i></p>
+</div>
+
+<h3>Question 2 : arguments et erreurs de la banque</h3>
+<div class="grid cols-2">
+ <div class="card"><h4 style="margin-top:0">Arguments pour la banque</h4><ul>
+  <li>L'assurance emprunteur est une pratique <b>normale et exigée</b> pour un prêt immobilier.</li>
+  <li>Elle <b>protège aussi le client</b> et ses enfants (décès, invalidité), pas seulement la banque.</li>
+  <li>Si l'<b>offre de prêt et la FISE</b> mentionnaient l'assurance, la banque peut prouver qu'elle a informé (c'est à elle de le prouver).</li>
+  <li>Le client est encore dans le <b>délai de réflexion</b> : <b>aucun préjudice</b>, rien n'est signé.</li>
+  <li>Client instruit, de longue date : il connaît le fonctionnement bancaire (argument faible : il n'est pas averti en finance).</li>
+ </ul></div>
+ <div class="card"><h4 style="margin-top:0">Erreurs de la banque</h4><ul>
+  <li><b>Devoir d'information</b> non respecté <span class="pill ok">Cours</span> : asymétrie d'information, devoir renforcé pour un particulier. Art. 1112-1 C. civ. <span class="pill">Hors cours</span></li>
+  <li>Présentation du seul <b>taux nominal</b> au lieu du <b>TAEG</b>, qui doit inclure l'assurance exigée <span class="pill">Hors cours</span>.</li>
+  <li><b>Consentement non éclairé</b> (les 3 C) <span class="pill ok">Cours</span>.</li>
+  <li>Pas d'explication sur l'<b>adéquation des garanties</b> à sa situation (dentiste, divorcé, 2 enfants) : Ass. plén., 2 mars 2007 <span class="pill">Hors cours</span>.</li>
+  <li>Pas de vérification du <b>taux d'endettement</b> (35 % max, <b>HCSF</b>) ni de <b>mise en garde</b> (Cass. ch. mixte, 29 juin 2007) <span class="pill ok">Cours</span>.</li>
+  <li>« Il accepte » tout de suite : une acceptation avant <b>10 jours</b> est sans effet (art. L313-34 C. consom.) <span class="pill">Hors cours</span>.</li>
+  <li>Aucune mention de la <b>délégation d'assurance</b> (loi Lagarde 2010) <span class="pill ok">Cours</span>.</li>
+  <li>La faute du conseiller <b>engage la banque</b>.</li>
+ </ul></div>
+</div>
+
+<h3>Question 3 : écueils à éviter et solution</h3>
+<div class="grid cols-2">
+ <div class="card"><h4 style="margin-top:0">À éviter</h4><ul>
+  <li><b>Nier</b> le problème ou se braquer.</li>
+  <li><b>Rejeter la faute</b> sur M. Bof : c'est la banque qui est responsable.</li>
+  <li><b>Presser</b> le client de signer : le délai de 10 jours est d'ordre public.</li>
+  <li>Promettre de <b>supprimer l'assurance</b> si la banque l'exige, ou un geste sans l'accord de la hiérarchie.</li>
+  <li>Oublier de vérifier l'<b>endettement</b> : 1 249,92 €, pas 1 159,92 €.</li>
+  <li>Ne rien <b>écrire</b> : sans trace, la banque ne peut pas prouver son information.</li>
+  <li>Laisser partir le litige vers une <b>réclamation</b>, le <b>médiateur</b> ou le juge, et perdre un client de longue date.</li>
+ </ul></div>
+ <div class="card"><h4 style="margin-top:0">La solution en 6 étapes</h4><ol>
+  <li><b>Écouter</b> et <b>reconnaître</b> le défaut d'information.</li>
+  <li><b>Réexpliquer</b> le coût réel : 1 249,92 €/mois, 21 600 € d'assurance, le <b>TAEG</b>.</li>
+  <li><b>Justifier</b> l'assurance : protection du client et de ses enfants, garanties adaptées à un dentiste.</li>
+  <li>Proposer des <b>options</b> : assurance de la banque ou <b>délégation</b> (loi Lagarde), possibilité d'en changer à tout moment (loi Lemoine) ; ajuster durée ou apport ; <b>geste commercial</b> (frais de dossier) validé par la hiérarchie.</li>
+  <li>Émettre une <b>nouvelle offre conforme</b> (FISE, TAEG, notice) avec un <b>nouveau délai de réflexion de 10 jours</b>.</li>
+  <li><b>Tracer par écrit</b> l'entretien et informer M. Bof à son retour.</li>
+ </ol></div>
+</div>
+
+<h3>Les termes à utiliser</h3>
+<div class="table-wrap"><table><tr><th>Terme</th><th>Ce que ça veut dire</th><th>Origine</th></tr>
+${DM_TERMES.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td><span class="pill ${t[2]==='cours'?'ok':''}">${t[2]==='cours'?'Cours':'Hors cours'}</span></td></tr>`).join('')}
+</table></div>
+
+<h3>Plan de ta copie (≈ 500 mots)</h3>
+<div class="card"><div class="table-wrap" style="margin:0"><table>
+ <tr><th>Partie</th><th>Mots</th><th>Contenu</th></tr>
+ <tr><td>1. Qualification</td><td>≈ 130</td><td>Parties, prêt immobilier = opération de banque, consommateur non averti, phase précontractuelle, assurance de 21 600 €, points importants.</td></tr>
+ <tr><td>2. Arguments / erreurs</td><td>≈ 190</td><td>2-3 arguments de la banque, puis les erreurs avec leurs sources.</td></tr>
+ <tr><td>3. Écueils / solution</td><td>≈ 180</td><td>3-4 écueils, puis la solution en étapes et une phrase de conclusion « gagnant-gagnant ».</td></tr>
+</table></div></div>
+
+<details class="acc"><summary>Exemple de copie rédigée (≈ 500 mots)</summary><div class="acc-body">
+<p class="notice">Sers-t'en comme modèle : la copie est manuscrite, reformule avec tes mots et garde les termes en gras ci-dessus.</p>
+<div class="corrige">${DM_COPIE}</div></div></details>
+
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><b>Entraîne-toi :</b> rédige ta réponse et obtiens une correction automatique.</div><a class="btn gold" href="#cas/dm2">Faire le DM en mode cas pratique</a></div></div>
+`;
+
+function renderDM(){ app.innerHTML = DM_HTML; }
+
+CAS.unshift({
+ id:"dm2", titre:"DM 2 : l'assurance oubliée de M. Cateau", theme:"Devoir d'information, crédit immobilier", niveau:"DM", duree:60,
+ enonce:`<p><i>Vous êtes conseiller bancaire de la Banque BIF &amp; Co. Vous tentez de résoudre un litige avec un client de longue date. (500 mots ± 10 %)</i></p>
+<p>Monsieur Cateau, 45 ans, chirurgien-dentiste, divorcé, parent de deux enfants adolescents, souhaite emprunter 200 000 € pour acheter un bien immobilier. Votre collègue Armand Bof le reçoit et lui conseille un prêt immobilier sur 20 ans au taux d'intérêt de 3,5 %, soit 1 159,92 € par mois. Il accepte.</p>
+<p>Une semaine plus tard, M. Cateau apprend que s'ajoute le paiement d'une assurance de 90 € par mois, qu'il n'avait pas prévue. Il proteste en arguant de l'absence d'information sur l'assurance. Votre collègue étant en congés, c'est vous qui le recevez.</p>`,
+ questions:["Qualifiez la situation juridique et mettez en exergue les points importants.","Quels sont les arguments et les erreurs éventuelles commises par votre établissement ?","Indiquez les écueils à éviter et la manière dont vous envisagez de résoudre ce litige."],
+ elements:[
+  {label:"Qualification : prêt immobilier, opération de banque, client consommateur", pts:2, groups:[["prêt immobilier","crédit immobilier","opération de crédit","opération de banque"],["consommateur","particulier","non averti","personne physique"]], tip:"Qualifie l'opération (prêt immobilier = opération de banque, art. L110-1 C. com.) et le client (personne physique, consommateur, emprunteur non averti)."},
+  {label:"Phase précontractuelle / contrat pas encore conclu", pts:1, groups:[["précontractuel","pas encore conclu","pas encore signé","n'est pas conclu","avant la signature"]], tip:"Précise le moment : on est avant la conclusion du contrat, ce qui permet encore de corriger."},
+  {label:"Devoir d'information (asymétrie, particulier)", pts:3, groups:[["devoir d'information","obligation d'information","obligation précontractuelle","informer"],["asymétrie","renforc","1112 1","particulier"]], tip:"Cœur du sujet : le devoir d'information, renforcé pour un particulier en raison de l'asymétrie d'information (art. 1112-1 C. civ.)."},
+  {label:"Consentement éclairé", pts:2, groups:[["consentement"],["éclairé","erreur","dol","vice"]], tip:"Relie au cours : sans information sur l'assurance, le consentement n'est pas libre et éclairé (les 3 C)."},
+  {label:"TAEG / coût total du crédit (assurance incluse)", pts:3, groups:[["taeg","taux annuel effectif global","coût total"]], tip:"La banque a présenté le taux nominal ; le TAEG, qui inclut l'assurance exigée, donne le vrai coût (≈ 21 600 € d'assurance)."},
+  {label:"Délai de réflexion de 10 jours", pts:3, groups:[["10 jours","dix jours","délai de réflexion"]], tip:"L'emprunteur ne peut accepter l'offre que 10 jours après l'avoir reçue (art. L313-34 C. consom.) : son « acceptation » immédiate est sans effet."},
+  {label:"Adéquation de l'assurance à sa situation (Ass. plén. 2007)", pts:2, groups:[["adéquation","éclairer","situation personnelle","garanties adaptées","2 mars 2007"]], tip:"Le banquier doit éclairer sur l'adéquation des garanties à la situation (dentiste, divorcé, 2 enfants) : Ass. plén., 2 mars 2007."},
+  {label:"Mise en garde / taux d'endettement (HCSF 35 %)", pts:2, groups:[["mise en garde","endettement","35 %","hcsf","capacité de remboursement"]], tip:"Vérifie l'endettement avec 1 249,92 € (35 % max, HCSF) et le devoir de mise en garde (Cass. ch. mixte, 29 juin 2007)."},
+  {label:"Délégation d'assurance (Lagarde) / changement (Lemoine)", pts:2, groups:[["délégation","lagarde","lemoine","autre assureur","libre choix","assurance externe"]], tip:"Propose le libre choix de l'assureur (loi Lagarde 2010) et la possibilité d'en changer à tout moment (loi Lemoine 2022)."},
+  {label:"Responsabilité de la banque pour son conseiller", pts:2, groups:[["responsab","engage"],["collègue","bof","salarié","conseiller","employeur","banque"]], tip:"Même si M. Bof est en congés, sa faute engage la banque : ne te défausse pas sur lui."},
+  {label:"Arguments de la banque", pts:2, groups:[["argument","faire valoir","pour sa défense","peut invoquer"],["protège","protection","exigée","obligatoire","enfants","aucun préjudice"]], tip:"N'oublie pas l'autre côté : l'assurance est exigée et protège aussi le client et ses enfants ; aucun préjudice tant que rien n'est signé."},
+  {label:"Solution : nouvelle offre écrite, trace, geste", pts:2, groups:[["nouvelle offre","offre de prêt","fise"],["écrit","trace","compte rendu","geste commercial","frais de dossier"]], tip:"Termine par une solution concrète : nouvelle offre conforme (FISE, TAEG), nouveau délai, trace écrite, geste commercial validé."}
+ ],
+ corrige: `<p class="notice">Version détaillée et termes à utiliser : onglet <a href="#dm">DM 2</a>.</p>` + DM_COPIE
+});
 /* ================= OUTILS ================= */
 const $ = (s, el=document) => el.querySelector(s);
 const app = $('#app');
@@ -738,12 +892,14 @@ function appreciation(n){
 
 /* ================= PAGES ================= */
 const pages = {
+dm(){ renderDM(); },
 accueil(){
   const ess = store.get('ess', []);
   const done = CAS.filter(c => store.get('best_'+c.id, null) !== null).length;
   app.innerHTML = `
   <h2>Réviser le droit bancaire</h2>
   <p class="lead">Tout ton cours au même endroit, les points qui risquent de tomber, la méthode, et des cas pratiques corrigés automatiquement pour t'entraîner avant le DS de vendredi et le DM.</p>
+  <div class="card" style="border-left:4px solid var(--gold)"><div class="row" style="justify-content:space-between"><div><b>Nouveau : correction du DM 2</b> (M. Cateau et l'assurance emprunteur), avec les termes à utiliser et un plan de copie.</div><a class="btn gold" href="#dm">Voir la correction</a></div></div>
   <div class="grid cols-3">
     <div class="card"><span class="pill gold">Étape 1</span><h3 style="margin-top:10px">★ Points à connaître</h3><p>${ess.length} / ${ESSENTIELS.length} points cochés comme sus.</p><div class="progress"><div style="width:${ess.length/ESSENTIELS.length*100}%"></div></div><p style="margin-top:14px"><a class="btn" href="#essentiel">Réviser</a></p></div>
     <div class="card"><span class="pill">Étape 2</span><h3 style="margin-top:10px">Méthode du cas pratique</h3><p>Le syllogisme en 5 étapes, les pièges et les mots qui rapportent des points.</p><p style="margin-top:14px"><a class="btn ghost" href="#methode">Voir la méthode</a></p></div>
